@@ -192,22 +192,29 @@ import PageHeader from "../../components/PageHeader.astro";
   .res-card a { font-size: 0.85rem; font-weight: 600; }
 
   .subpage-card {
-    border: 1px solid var(--gray-200);
+    border: 2px solid var(--gray-200);
     padding: 1.5rem;
     color: var(--black);
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
   }
   .subpage-card:hover {
-    border-color: var(--red);
-    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-    color: var(--black);
+    background: var(--blue);
+    border-color: var(--blue);
+    color: var(--white);
   }
   .subpage-card h3 {
     font-family: var(--font-serif);
     margin-bottom: 0.35rem;
-    color: var(--red);
+    color: var(--blue);
+    transition: color 0.15s;
   }
-  .subpage-card p { font-size: 0.9rem; color: var(--gray-600); }
+  .subpage-card:hover h3 { color: var(--white); }
+  .subpage-card p {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    transition: color 0.15s;
+  }
+  .subpage-card:hover p { color: rgba(255,255,255,0.85); }
 
   .pubs { display: flex; flex-direction: column; gap: 0.5rem; }
   .pub {

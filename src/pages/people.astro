@@ -2,12 +2,18 @@
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
 
+interface SocialLink {
+  type: "website" | "github" | "scholar" | "email";
+  url: string;
+}
+
 interface Person {
   name: string;
   role: string;
   photo?: string;
   initials?: string;
   bio?: string;
+  links?: SocialLink[];
 }
 
 const pi: Person = {
@@ -15,25 +21,48 @@ const pi: Person = {
   role: "Professor, Department of Computational Biology",
   photo: "https://messerlab.org/wp-content/uploads/2021/07/headshot_2.jpg",
   bio: "Philipp studied Physics and Human Physiology at the University of Cologne. He has been a faculty member of the Department of Computational Biology at Cornell University since 2014. His research focuses on evolutionary biology and population genetics, with particular interests in rapid adaptation, gene drives, and simulation methodology.",
+  links: [
+    { type: "scholar", url: "https://scholar.google.com/citations?user=RBfDXDMAAAAJ" },
+    { type: "github", url: "https://github.com/MesserLab" },
+  ],
 };
 
 const seniorResearchers: Person[] = [
-  { name: "Benjamin C. Haller", role: "Research Associate", photo: "https://messerlab.org/wp-content/uploads/2014/05/photo_benjamin.jpg" },
-  { name: "Anna Maria Langmüller", role: "Postdoc", photo: "https://messerlab.org/wp-content/uploads/2018/07/portrait-1.jpg" },
-  { name: "Ethan Gyllenhaal", role: "Postdoc", photo: "https://ethangyllenhaal.weebly.com/uploads/1/3/1/4/131427751/published/sacramento-overlook-1.jpeg" },
+  { name: "Benjamin C. Haller", role: "Research Associate", photo: "https://messerlab.org/wp-content/uploads/2014/05/photo_benjamin.jpg", links: [
+    { type: "website", url: "https://benhaller.com/" },
+    { type: "scholar", url: "https://scholar.google.com/citations?user=4drbuAUAAAAJ" },
+    { type: "github", url: "https://github.com/bhaller" },
+  ] },
+  { name: "Anna Maria Langmüller", role: "Postdoc", photo: "https://messerlab.org/wp-content/uploads/2018/07/portrait-1.jpg", links: [
+    { type: "website", url: "https://annamarial.github.io/" },
+    { type: "scholar", url: "https://scholar.google.com/citations?user=gYOvFFYAAAAJ" },
+    { type: "github", url: "https://github.com/AnnaMariaL" },
+  ] },
+  { name: "Ethan Gyllenhaal", role: "Postdoc", photo: "https://ethangyllenhaal.weebly.com/uploads/1/3/1/4/131427751/published/sacramento-overlook-1.jpeg", links: [
+    { type: "website", url: "https://ethangyllenhaal.weebly.com/" },
+    { type: "scholar", url: "https://scholar.google.com/citations?user=67u6MjUAAAAJ" },
+    { type: "github", url: "https://github.com/ethangyllenhaal" },
+  ] },
 ];
 
 const gradStudents: Person[] = [
-  { name: "Meera Chotai", role: "PhD Student (co-advised with April Wei)", photo: "https://messerlab.org/wp-content/uploads/2022/10/meerac_headshot-1.jpg" },
+  { name: "Meera Chotai", role: "PhD Student (co-advised with April Wei)", photo: "https://messerlab.org/wp-content/uploads/2022/10/meerac_headshot-1.jpg", links: [
+    { type: "scholar", url: "https://scholar.google.com/citations?user=zlzsL98AAAAJ" },
+    { type: "github", url: "https://github.com/meerachotai" },
+  ] },
   { name: "Andrea Chen", role: "PhD Student (co-advised with Andrew Hein)", photo: "https://messerlab.org/wp-content/uploads/2025/04/img_8456.jpg" },
-  { name: "Ziyang Xia", role: "PhD Student", photo: "https://messerlab.org/wp-content/uploads/2024/09/profile_picture1-1.jpg" },
-  { name: "Rachel Goodridge", role: "PhD Student (co-advised with Erik Enbody)", photo: "https://messerlab.org/wp-content/uploads/2025/04/img_7080-6.jpg" },
-  { name: "Christopher Talbot", role: "PhD Student", photo: "https://cals.cornell.edu/sites/default/files/styles/three_card_callout/public/2025-10/compbio-talbot-chris2.jpg" },
+  { name: "Ziyang Xia", role: "PhD Student", photo: "https://messerlab.org/wp-content/uploads/2024/09/profile_picture1-1.jpg", links: [
+    { type: "scholar", url: "https://scholar.google.com/citations?user=Ph6_Tl4AAAAJ" },
+  ] },
+  { name: "Rachel Goodridge", role: "PhD Student (co-advised with Erik Enbody)", photo: "https://messerlab.org/wp-content/uploads/2025/04/img_7080-6.jpg", links: [
+    { type: "github", url: "https://github.com/RachelGoodridge" },
+  ] },
+  { name: "Christopher Talbot", role: "PhD Student", photo: "https://cals.cornell.edu/sites/default/files/styles/three_card_callout/public/2025-10/compbio-talbot-chris2.jpg", links: [
+    { type: "website", url: "https://chris-a-talbot.com" },
+    { type: "scholar", url: "https://scholar.google.com/citations?user=iC5hGLYAAAAJ" },
+    { type: "github", url: "https://github.com/chris-a-talbot" },
+  ] },
   { name: "Freya Kailing", role: "PhD Student (co-advised with Matt Pennell)", photo: "https://cals.cornell.edu/sites/default/files/styles/three_card_callout/public/2025-10/kailing.jpeg" },
-];
-
-const undergrads: Person[] = [
-  { name: "Kiran Chandrasekher", role: "Undergraduate Student", initials: "KC" },
 ];
 
 interface Alum {
@@ -46,6 +75,7 @@ const alumni: Alum[] = [
   { name: "Samuel Champer", role: "PhD Student" },
   { name: "Isabel Kim", role: "PhD Student" },
   { name: "Anna Clark", role: "Visiting Graduate Student" },
+  { name: "Kiran Chandrasekher", role: "Undergraduate Student" },
   { name: "Mohamed Abdelrahman", role: "Undergraduate Honors Student" },
   { name: "Sachin Kaushik", role: "Postdoctoral Research Associate" },
   { name: "Ian Caldas", role: "Graduate Student" },
@@ -87,6 +117,13 @@ const alumni: Alum[] = [
 function getInitials(name: string): string {
   return name.split(" ").map((w) => w[0]).join("").slice(0, 2);
 }
+
+const iconSvg: Record<string, string> = {
+  website: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+  github: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>`,
+  scholar: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>`,
+  email: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+};
 ---
 
 <Base title="People — Messer Lab" description="Members of the Messer Lab at Cornell University." current="People" composition="default">
@@ -115,6 +152,15 @@ function getInitials(name: string): string {
             }
             <div class="name">{p.name}</div>
             <div class="role">{p.role}</div>
+            {p.links && p.links.length > 0 && (
+              <div class="social-links">
+                {p.links.map((l) => (
+                  <a href={l.url} class="social-icon" title={l.type} target="_blank" rel="noopener">
+                    <Fragment set:html={iconSvg[l.type]} />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         ))}
       </div>
@@ -129,20 +175,15 @@ function getInitials(name: string): string {
             }
             <div class="name">{p.name}</div>
             <div class="role">{p.role}</div>
-          </div>
-        ))}
-      </div>
-
-      <h2 class="section-title">Undergraduate Students</h2>
-      <div class="grid">
-        {undergrads.map((p) => (
-          <div class="person">
-            {p.photo
-              ? <img src={p.photo} alt={p.name} class="photo" loading="lazy" />
-              : <div class="placeholder">{p.initials || getInitials(p.name)}</div>
-            }
-            <div class="name">{p.name}</div>
-            <div class="role">{p.role}</div>
+            {p.links && p.links.length > 0 && (
+              <div class="social-links">
+                {p.links.map((l) => (
+                  <a href={l.url} class="social-icon" title={l.type} target="_blank" rel="noopener">
+                    <Fragment set:html={iconSvg[l.type]} />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         ))}
       </div>
@@ -210,6 +251,27 @@ function getInitials(name: string): string {
   }
   .name-lg { font-size: 1.4rem; }
   .role { font-size: 0.825rem; color: var(--gray-600); }
+
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+  }
+  .social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    color: var(--gray-400);
+    transition: color 0.15s;
+  }
+  .social-icon:hover { color: var(--red); }
+  .social-icon :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
 
   .pi-card {
     display: flex;

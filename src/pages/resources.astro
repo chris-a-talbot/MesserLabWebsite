@@ -2,32 +2,59 @@
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
 
-const tools = [
+interface ToolLink {
+  label: string;
+  href: string;
+}
+
+interface Tool {
+  name: string;
+  desc: string;
+  ref?: string;
+  links?: ToolLink[];
+}
+
+const tools: Tool[] = [
   {
     name: "Asymptotic McDonald-Kreitman Test",
     desc: "Estimates the fraction of substitutions driven by positive selection while correcting for slightly deleterious mutations. Implemented as a web service in R using FastRWeb.",
     ref: "BC Haller, PW Messer (2017), G3: Genes, Genomes, Genetics",
-    link: { label: "asymptoticMK homepage", href: "http://benhaller.com/messerlab/asymptoticMK.html" },
+    links: [
+      { label: "Homepage", href: "http://benhaller.com/messerlab/asymptoticMK.html" },
+      { label: "Source code (R)", href: "http://benhaller.com/messerlab/asymptoticMK.R.txt" },
+    ],
   },
   {
     name: "Gene Drive Resistance",
     desc: "C++ program for calculating driver allele frequency trajectories and resistance mutation rates. Outputs frequency projections, mutation rates, selection coefficients, and establishment probabilities.",
     ref: "RL Unckless, AG Clark, PW Messer (2017), Genetics",
+    links: [
+      { label: "Source code (C++)", href: "https://www.dropbox.com/s/pi6nubifi0c2kwg/numerics.cpp?dl=0" },
+    ],
   },
   {
     name: "H-scan",
     desc: "Detects selective sweeps by measuring average homozygosity tract lengths. A C++ command-line program released under the GNU General Public License.",
+    links: [
+      { label: "Documentation (PDF)", href: "https://www.dropbox.com/s/26i7mdos3w0gk41/H-scan.pdf?dl=0" },
+      { label: "Source code (C++)", href: "https://www.dropbox.com/s/m75hi6o0mbhma46/H-scan.cpp?dl=0" },
+    ],
   },
   {
     name: "Indel Trace Extension",
     desc: "Analyzes insertion/deletion events to determine if they represent duplications of adjacent sequences.",
     ref: "PW Messer, PF Arndt (2007), Molecular Biology and Evolution",
+    links: [
+      { label: "Source code (tar.gz)", href: "https://www.dropbox.com/s/011yj91qfozceil/trace_extension.tar.gz?dl=0" },
+    ],
   },
   {
     name: "CorGen",
     desc: "Measures and generates DNA sequences with specified long-range correlations. Analyzes composition correlation functions and generates random sequences with matching parameters.",
     ref: "PW Messer, PF Arndt (2006), Nucleic Acids Research",
-    link: { label: "CorGen homepage", href: "http://corgen.molgen.mpg.de/" },
+    links: [
+      { label: "Homepage", href: "http://corgen.molgen.mpg.de/" },
+    ],
   },
 ];
 ---
@@ -42,7 +69,13 @@ const tools = [
           <h3>{t.name}</h3>
           <p>{t.desc}</p>
           {t.ref && <p class="ref"><strong>Reference:</strong> <em>{t.ref}</em></p>}
-          {t.link && <a href={t.link.href}>{t.link.label} &rarr;</a>}
+          {t.links && t.links.length > 0 && (
+            <div class="res-links">
+              {t.links.map((l) => (
+                <a href={l.href}>{l.label} &rarr;</a>
+              ))}
+            </div>
+          )}
         </div>
       ))}
     </div>
@@ -61,5 +94,10 @@ const tools = [
   .res-card h3 { font-family: var(--font-serif); margin-bottom: 0.5rem; }
   .res-card p { font-size: 0.925rem; color: var(--gray-600); margin-bottom: 0.5rem; }
   .res-card .ref { font-size: 0.875rem; }
-  .res-card a { font-size: 0.85rem; font-weight: 600; }
+  .res-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+  .res-links a { font-size: 0.85rem; font-weight: 600; }
 </style>

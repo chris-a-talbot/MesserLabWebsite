@@ -9,6 +9,10 @@ import PageHeader from "../components/PageHeader.astro";
   <main class="page-body">
     <div class="container">
 
+      <div class="search-bar">
+        <input type="text" id="press-search" placeholder="Filter by source, headline, or year..." autocomplete="off" />
+      </div>
+
       <h3 class="press-year">2026</h3>
       <div class="press-list">
         <div class="press-item"><a href="https://news.cornell.edu/stories/2026/04/seed-banks-may-complicate-gene-drives-aimed-controlling-weeds"><span class="press-source">Cornell Chronicle</span> &mdash; "Seed banks may complicate gene drives aimed at controlling weeds."</a> <span class="press-date">(Apr 3, 2026)</span></div>
@@ -131,4 +135,64 @@ import PageHeader from "../components/PageHeader.astro";
   .press-item a:hover { color: var(--red); }
   .press-source { font-weight: 600; }
   .press-date { font-size: 0.8rem; color: var(--gray-600); }
+
+  .search-bar {
+    margin-bottom: 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--white);
+    padding: 0.5rem 0;
+  }
+  .search-bar input {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    border: 2px solid var(--gray-200);
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-bar input:focus { border-color: var(--red); }
+  .search-bar input::placeholder { color: var(--gray-400); }
+
+  .press-item.hidden, .press-year.hidden, .press-list.hidden { display: none; }
 </style>
+
+<script>
+  function initPressSearch(): void {
+    const input = document.getElementById("press-search") as HTMLInputElement | null;
+    if (!input) return;
+
+    const items = document.querySelectorAll<HTMLElement>(".press-item");
+    const years = document.querySelectorAll<HTMLElement>(".press-year");
+
+    input.addEventListener("input", () => {
+      const q = input.value.toLowerCase().trim();
+
+      if (!q) {
+        items.forEach((el) => el.classList.remove("hidden"));
+        years.forEach((el) => { el.classList.remove("hidden"); (el.nextElementSibling as HTMLElement)?.classList.remove("hidden"); });
+        return;
+      }
+
+      items.forEach((el) => {
+        const text = el.textContent?.toLowerCase() ?? "";
+        el.classList.toggle("hidden", !text.includes(q));
+      });
+
+      years.forEach((yearEl) => {
+        const list = yearEl.nextElementSibling as HTMLElement | null;
+        if (!list) return;
+        const visible = list.querySelectorAll(".press-item:not(.hidden)");
+        const hide = visible.length === 0;
+        yearEl.classList.toggle("hidden", hide);
+        list.classList.toggle("hidden", hide);
+      });
+    });
+  }
+
+  initPressSearch();
+  document.addEventListener("astro:page-load", initPressSearch);
+</script>

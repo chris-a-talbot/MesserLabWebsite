@@ -9,6 +9,10 @@ import PageHeader from "../components/PageHeader.astro";
   <main class="page-body">
     <div class="container">
 
+      <div class="search-bar">
+        <input type="text" id="pub-search" placeholder="Filter by author, title, journal, or year..." autocomplete="off" />
+      </div>
+
       <!-- 2026 -->
       <h3 class="pub-year">2026</h3>
       <div class="pub-list">
@@ -781,6 +785,31 @@ import PageHeader from "../components/PageHeader.astro";
   }
   .pub-year:first-of-type { margin-top: 0; }
 
+  .search-bar {
+    margin-bottom: 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--white);
+    padding: 0.5rem 0;
+  }
+  .search-bar input {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    border: 2px solid var(--gray-200);
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-bar input:focus {
+    border-color: var(--red);
+  }
+  .search-bar input::placeholder {
+    color: var(--gray-400);
+  }
+
   .pub-list { display: flex; flex-direction: column; gap: 0.5rem; }
   .pub-item {
     padding: 0.75rem 0;
@@ -812,4 +841,55 @@ import PageHeader from "../components/PageHeader.astro";
     padding-top: 2rem;
     border-top: 1px solid var(--gray-200);
   }
+
+  .pub-item.hidden, .pub-year.hidden, .pub-list.hidden,
+  .pub-footnote.hidden, .theses-section.hidden { display: none; }
 </style>
+
+<script>
+  function initPubSearch(): void {
+    const input = document.getElementById("pub-search") as HTMLInputElement | null;
+    if (!input) return;
+
+    const items = document.querySelectorAll<HTMLElement>(".pub-item");
+    const years = document.querySelectorAll<HTMLElement>(".pub-year");
+    const lists = document.querySelectorAll<HTMLElement>(".pub-list");
+    const footnote = document.querySelector<HTMLElement>(".pub-footnote");
+    const theses = document.querySelector<HTMLElement>(".theses-section");
+
+    input.addEventListener("input", () => {
+      const q = input.value.toLowerCase().trim();
+
+      if (!q) {
+        items.forEach((el) => el.classList.remove("hidden"));
+        years.forEach((el) => el.classList.remove("hidden"));
+        lists.forEach((el) => el.classList.remove("hidden"));
+        footnote?.classList.remove("hidden");
+        theses?.classList.remove("hidden");
+        return;
+      }
+
+      // Hide theses and footnote during search
+      footnote?.classList.add("hidden");
+      theses?.classList.add("hidden");
+
+      items.forEach((el) => {
+        const text = el.textContent?.toLowerCase() ?? "";
+        el.classList.toggle("hidden", !text.includes(q));
+      });
+
+      // Hide year headers if all their items are hidden
+      years.forEach((yearEl) => {
+        const list = yearEl.nextElementSibling as HTMLElement | null;
+        if (!list) return;
+        const visible = list.querySelectorAll(".pub-item:not(.hidden)");
+        const hide = visible.length === 0;
+        yearEl.classList.toggle("hidden", hide);
+        list.classList.toggle("hidden", hide);
+      });
+    });
+  }
+
+  initPubSearch();
+  document.addEventListener("astro:page-load", initPubSearch);
+</script>

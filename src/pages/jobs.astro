@@ -3,10 +3,10 @@ import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
 
 const programs = [
-  { abbr: "CB", name: "Computational Biology" },
-  { abbr: "EEB", name: "Ecology and Evolutionary Biology" },
-  { abbr: "CBM", name: "Computational Biology and Medicine" },
-  { abbr: "GGD", name: "Genetics, Genomics and Development" },
+  { abbr: "CB", name: "Computational Biology", url: "https://cals.cornell.edu/computational-biology", color: "blue" },
+  { abbr: "EEB", name: "Ecology and Evolutionary Biology", url: "https://ecologyandevolution.cornell.edu/", color: "yellow" },
+  { abbr: "CBM", name: "Computational Biology and Medicine", url: "https://compbiomed.cornell.edu/", color: "blue" },
+  { abbr: "GGD", name: "Genetics, Genomics and Development", url: "https://ggd.cornell.edu/", color: "red" },
 ];
 ---
 
@@ -25,10 +25,11 @@ const programs = [
       <p class="programs-desc">The lab is a member of four Cornell graduate fields:</p>
       <div class="programs">
         {programs.map((p) => (
-          <div class="prog-card">
+          <a href={p.url} class={`prog-card prog-${p.color}`}>
             <span class="prog-abbr">{p.abbr}</span>
-            {p.name}
-          </div>
+            <span class="prog-name">{p.name}</span>
+            <span class="prog-link">Visit department &rarr;</span>
+          </a>
         ))}
       </div>
 
@@ -48,22 +49,67 @@ const programs = [
     gap: 1rem;
   }
   .prog-card {
+    display: flex;
+    flex-direction: column;
     padding: 1.25rem;
-    border: 1px solid var(--gray-200);
-    font-family: var(--font-serif);
-    font-size: 0.95rem;
+    border: 2px solid var(--gray-200);
     text-align: center;
-    transition: border-color 0.2s;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
   }
-  .prog-card:hover { border-color: var(--red); }
   .prog-abbr {
-    display: block;
     font-family: var(--font-sans);
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--red);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin-bottom: 0.25rem;
+    transition: color 0.15s;
   }
+  .prog-name {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    color: var(--black);
+    transition: color 0.15s;
+  }
+  .prog-link {
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.15s, color 0.15s;
+  }
+
+  /* Color variants */
+  .prog-red .prog-abbr { color: var(--red); }
+  .prog-red .prog-link { color: var(--red); }
+  .prog-red:hover {
+    background: var(--red);
+    border-color: var(--red);
+  }
+  .prog-red:hover .prog-abbr,
+  .prog-red:hover .prog-name,
+  .prog-red:hover .prog-link { color: var(--white); }
+
+  .prog-blue .prog-abbr { color: var(--blue); }
+  .prog-blue .prog-link { color: var(--blue); }
+  .prog-blue:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+  .prog-blue:hover .prog-abbr,
+  .prog-blue:hover .prog-name,
+  .prog-blue:hover .prog-link { color: var(--white); }
+
+  .prog-yellow .prog-abbr { color: var(--yellow); }
+  .prog-yellow .prog-link { color: var(--yellow); }
+  .prog-yellow:hover {
+    background: var(--yellow);
+    border-color: var(--yellow);
+  }
+  .prog-yellow:hover .prog-abbr,
+  .prog-yellow:hover .prog-name,
+  .prog-yellow:hover .prog-link { color: var(--black); }
+
+  .prog-card:hover .prog-link { opacity: 1; }
 </style>
