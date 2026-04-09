@@ -1,0 +1,255 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+interface Person {
+  name: string;
+  role: string;
+  photo?: string;
+  initials?: string;
+  bio?: string;
+}
+
+const pi: Person = {
+  name: "Philipp W. Messer",
+  role: "Professor, Department of Computational Biology",
+  photo: "https://messerlab.org/wp-content/uploads/2021/07/headshot_2.jpg",
+  bio: "Philipp studied Physics and Human Physiology at the University of Cologne. He has been a faculty member of the Department of Computational Biology at Cornell University since 2014. His research focuses on evolutionary biology and population genetics, with particular interests in rapid adaptation, gene drives, and simulation methodology.",
+};
+
+const seniorResearchers: Person[] = [
+  { name: "Benjamin C. Haller", role: "Research Associate", photo: "https://messerlab.org/wp-content/uploads/2014/05/photo_benjamin.jpg" },
+  { name: "Anna Maria Langmüller", role: "Postdoc", photo: "https://messerlab.org/wp-content/uploads/2018/07/portrait-1.jpg" },
+  { name: "Ethan Gyllenhaal", role: "Postdoc", photo: "https://ethangyllenhaal.weebly.com/uploads/1/3/1/4/131427751/published/sacramento-overlook-1.jpeg" },
+];
+
+const gradStudents: Person[] = [
+  { name: "Meera Chotai", role: "PhD Student (co-advised with April Wei)", photo: "https://messerlab.org/wp-content/uploads/2022/10/meerac_headshot-1.jpg" },
+  { name: "Andrea Chen", role: "PhD Student (co-advised with Andrew Hein)", photo: "https://messerlab.org/wp-content/uploads/2025/04/img_8456.jpg" },
+  { name: "Ziyang Xia", role: "PhD Student", photo: "https://messerlab.org/wp-content/uploads/2024/09/profile_picture1-1.jpg" },
+  { name: "Rachel Goodridge", role: "PhD Student (co-advised with Erik Enbody)", photo: "https://messerlab.org/wp-content/uploads/2025/04/img_7080-6.jpg" },
+  { name: "Christopher Talbot", role: "PhD Student", photo: "https://cals.cornell.edu/sites/default/files/styles/three_card_callout/public/2025-10/compbio-talbot-chris2.jpg" },
+  { name: "Freya Kailing", role: "PhD Student (co-advised with Matt Pennell)", photo: "https://cals.cornell.edu/sites/default/files/styles/three_card_callout/public/2025-10/kailing.jpeg" },
+];
+
+const undergrads: Person[] = [
+  { name: "Kiran Chandrasekher", role: "Undergraduate Student", initials: "KC" },
+];
+
+interface Alum {
+  name: string;
+  role: string;
+}
+
+const alumni: Alum[] = [
+  { name: "Mitchell Lokey", role: "PhD Student" },
+  { name: "Samuel Champer", role: "PhD Student" },
+  { name: "Isabel Kim", role: "PhD Student" },
+  { name: "Anna Clark", role: "Visiting Graduate Student" },
+  { name: "Mohamed Abdelrahman", role: "Undergraduate Honors Student" },
+  { name: "Sachin Kaushik", role: "Postdoctoral Research Associate" },
+  { name: "Ian Caldas", role: "Graduate Student" },
+  { name: "Beliz Erdogmus", role: "Undergraduate Student" },
+  { name: "Runxi Shen", role: "Graduate Student" },
+  { name: "Jackson Champer", role: "Postdoctoral Research Associate" },
+  { name: "Ronin Sharma", role: "Undergraduate Student" },
+  { name: "Jing Sun", role: "Undergraduate Student" },
+  { name: "Matthew Metzloff", role: "Undergraduate Student" },
+  { name: "Sandra Lapinska", role: "Undergraduate Student" },
+  { name: "Yiran Li", role: "Undergraduate Student" },
+  { name: "Lin Xie", role: "Undergraduate Student" },
+  { name: "Nathan Oakes", role: "Graduate Student" },
+  { name: "Jingxian Liu", role: "Undergraduate Honors Student" },
+  { name: "Andrew Vaughn", role: "Undergraduate Honors Student" },
+  { name: "Emily Yang", role: "Undergraduate Student" },
+  { name: "Yineng Xu", role: "Graduate Rotation Student" },
+  { name: "Hongya Zhu", role: "Graduate Rotation Student" },
+  { name: "Shagun Gupta", role: "Graduate Rotation Student" },
+  { name: "Joanna Zhao", role: "Undergraduate Student" },
+  { name: "Anisha Luthra", role: "Undergraduate Student" },
+  { name: "Runyang Lou", role: "Graduate Rotation Student" },
+  { name: "Andrew Marderstein", role: "Undergraduate Honors Student" },
+  { name: "Henry Kunerth", role: "Graduate Rotation Student" },
+  { name: "Aaron Sams", role: "Postdoctoral Research Associate" },
+  { name: "Lucas Ducrot", role: "Undergraduate Student" },
+  { name: "Ying Qiao", role: "Graduate Rotation Student" },
+  { name: "Antoine Barthelet", role: "Graduate Rotation Student" },
+  { name: "Rebecca Stambler", role: "Undergraduate Student" },
+  { name: "Andy Ding", role: "Graduate Rotation Student" },
+  { name: "Florencia Schlamp", role: "Graduate Rotation Student" },
+  { name: "Jamal Elkhader", role: "Graduate Rotation Student" },
+  { name: "Manisha Munasinghe", role: "Graduate Rotation Student" },
+  { name: "Madeline Kwicklis", role: "Undergraduate Student" },
+  { name: "Lewis Chesebrough", role: "Undergraduate Student" },
+  { name: "Julian van der Made", role: "Graduate Research Assistant" },
+];
+
+function getInitials(name: string): string {
+  return name.split(" ").map((w) => w[0]).join("").slice(0, 2);
+}
+---
+
+<Base title="People — Messer Lab" description="Members of the Messer Lab at Cornell University." current="People" composition="default">
+  <PageHeader title="People" subtitle="Current and former members of the Messer Lab" />
+
+  <main class="page-body">
+    <div class="container">
+
+      <h2 class="section-title">Principal Investigator</h2>
+      <div class="pi-card">
+        <img src={pi.photo} alt={pi.name} class="photo photo-lg" loading="lazy" />
+        <div>
+          <div class="name name-lg">{pi.name}</div>
+          <div class="role">{pi.role}</div>
+          <p class="bio">{pi.bio}</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Research Associates &amp; Postdocs</h2>
+      <div class="grid">
+        {seniorResearchers.map((p) => (
+          <div class="person">
+            {p.photo
+              ? <img src={p.photo} alt={p.name} class="photo" loading="lazy" />
+              : <div class="placeholder">{p.initials || getInitials(p.name)}</div>
+            }
+            <div class="name">{p.name}</div>
+            <div class="role">{p.role}</div>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="section-title">Graduate Students</h2>
+      <div class="grid">
+        {gradStudents.map((p) => (
+          <div class="person">
+            {p.photo
+              ? <img src={p.photo} alt={p.name} class="photo" loading="lazy" />
+              : <div class="placeholder">{p.initials || getInitials(p.name)}</div>
+            }
+            <div class="name">{p.name}</div>
+            <div class="role">{p.role}</div>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="section-title">Undergraduate Students</h2>
+      <div class="grid">
+        {undergrads.map((p) => (
+          <div class="person">
+            {p.photo
+              ? <img src={p.photo} alt={p.name} class="photo" loading="lazy" />
+              : <div class="placeholder">{p.initials || getInitials(p.name)}</div>
+            }
+            <div class="name">{p.name}</div>
+            <div class="role">{p.role}</div>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="section-title">Alumni</h2>
+      <ul class="alumni-list">
+        {alumni.map((a) => (
+          <li><span class="alumni-name">{a.name}</span> <span class="alumni-role">&mdash; {a.role}</span></li>
+        ))}
+      </ul>
+
+    </div>
+  </main>
+</Base>
+
+<style>
+  .page-body { padding: 3rem 0 4rem; }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    margin: 2.5rem 0 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: var(--grid-weight) solid var(--black);
+    display: inline-block;
+  }
+  .section-title:first-of-type { margin-top: 0; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+  .person { text-align: center; }
+
+  .photo {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 0.75rem;
+    border: 3px solid var(--gray-200);
+  }
+  .photo-lg { width: 200px; height: 200px; margin: 0; }
+
+  .placeholder {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    margin: 0 auto 0.75rem;
+    background: var(--gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: var(--gray-400);
+    border: 3px solid var(--gray-200);
+  }
+
+  .name {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.15rem;
+  }
+  .name-lg { font-size: 1.4rem; }
+  .role { font-size: 0.825rem; color: var(--gray-600); }
+
+  .pi-card {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .bio {
+    font-size: 0.925rem;
+    color: var(--gray-800);
+    margin-top: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .alumni-list {
+    columns: 2;
+    column-gap: 2rem;
+    list-style: none;
+  }
+  .alumni-list li {
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--gray-100);
+    break-inside: avoid;
+    font-size: 0.9rem;
+  }
+  .alumni-name { font-weight: 600; }
+  .alumni-role { color: var(--gray-600); font-size: 0.825rem; }
+
+  @media (max-width: 900px) {
+    .pi-card {
+      flex-direction: column;
+      text-align: center;
+    }
+    .pi-card .photo-lg { margin: 0 auto; }
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    .photo, .placeholder { width: 120px; height: 120px; }
+    .alumni-list { columns: 1; }
+  }
+</style>

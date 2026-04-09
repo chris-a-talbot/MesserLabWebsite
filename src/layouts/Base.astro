@@ -1,0 +1,67 @@
+---
+import { ClientRouter } from "astro:transitions";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import ChromosomeBar from "../components/ChromosomeBar.astro";
+import "@fontsource-variable/atkinson-hyperlegible-next";
+import "@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: string;
+  composition?: string;
+}
+
+const {
+  title,
+  description = "Messer Lab at Cornell University. Evolutionary biology, population genetics, CRISPR gene drives, and the SLiM simulation framework.",
+  current = "",
+  composition = "default",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <ClientRouter />
+  </head>
+  <body>
+    <div class="viewport-grid" data-composition={composition}>
+      <!-- Colored accent cells — purely decorative -->
+      <div class="grid-cell cell-accent-1" aria-hidden="true"></div>
+      <div class="grid-cell cell-accent-2" aria-hidden="true"></div>
+
+      <!-- Navigation -->
+      <div class="grid-cell cell-nav">
+        <Nav current={current} />
+      </div>
+
+      <!-- Main content — pages inject here -->
+      <main class="grid-cell cell-content">
+        <slot />
+      </main>
+
+      <!-- Chromosome bar — ambient SLiM mutation visualization -->
+      <div class="grid-cell cell-chromosome">
+        <ChromosomeBar />
+      </div>
+
+      <!-- Footer -->
+      <div class="grid-cell cell-footer">
+        <Footer />
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+const programs = [
+  { abbr: "CB", name: "Computational Biology" },
+  { abbr: "EEB", name: "Ecology and Evolutionary Biology" },
+  { abbr: "CBM", name: "Computational Biology and Medicine" },
+  { abbr: "GGD", name: "Genetics, Genomics and Development" },
+];
+---
+
+<Base title="Jobs — Messer Lab" description="Join the Messer Lab at Cornell University." current="Jobs" composition="community">
+  <PageHeader title="Join the Lab" subtitle="Opportunities for students and postdocs" />
+
+  <main class="page-body">
+    <div class="container">
+
+      <div class="intro">
+        <p>If you are interested in joining the lab as a student or postdoc, please contact <a href="mailto:messer@cornell.edu">Philipp Messer</a> directly.</p>
+        <p>We welcome applicants with backgrounds in computational biology, population genetics, evolutionary biology, mathematics, physics, or related fields. Experience with programming and quantitative methods is valued.</p>
+      </div>
+
+      <h2>Associated Graduate Programs</h2>
+      <p class="programs-desc">The lab is a member of four Cornell graduate fields:</p>
+      <div class="programs">
+        {programs.map((p) => (
+          <div class="prog-card">
+            <span class="prog-abbr">{p.abbr}</span>
+            {p.name}
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </main>
+</Base>
+
+<style>
+  .page-body { padding: 3rem 0 4rem; }
+  .intro { max-width: 760px; margin-bottom: 3rem; }
+  .intro p { margin-bottom: 1rem; color: var(--gray-800); font-size: 1.05rem; }
+
+  .programs-desc { margin-bottom: 1rem; color: var(--gray-600); }
+  .programs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .prog-card {
+    padding: 1.25rem;
+    border: 1px solid var(--gray-200);
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .prog-card:hover { border-color: var(--red); }
+  .prog-abbr {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.25rem;
+  }
+</style>

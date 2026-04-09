@@ -1,0 +1,65 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+const tools = [
+  {
+    name: "Asymptotic McDonald-Kreitman Test",
+    desc: "Estimates the fraction of substitutions driven by positive selection while correcting for slightly deleterious mutations. Implemented as a web service in R using FastRWeb.",
+    ref: "BC Haller, PW Messer (2017), G3: Genes, Genomes, Genetics",
+    link: { label: "asymptoticMK homepage", href: "http://benhaller.com/messerlab/asymptoticMK.html" },
+  },
+  {
+    name: "Gene Drive Resistance",
+    desc: "C++ program for calculating driver allele frequency trajectories and resistance mutation rates. Outputs frequency projections, mutation rates, selection coefficients, and establishment probabilities.",
+    ref: "RL Unckless, AG Clark, PW Messer (2017), Genetics",
+  },
+  {
+    name: "H-scan",
+    desc: "Detects selective sweeps by measuring average homozygosity tract lengths. A C++ command-line program released under the GNU General Public License.",
+  },
+  {
+    name: "Indel Trace Extension",
+    desc: "Analyzes insertion/deletion events to determine if they represent duplications of adjacent sequences.",
+    ref: "PW Messer, PF Arndt (2007), Molecular Biology and Evolution",
+  },
+  {
+    name: "CorGen",
+    desc: "Measures and generates DNA sequences with specified long-range correlations. Analyzes composition correlation functions and generates random sequences with matching parameters.",
+    ref: "PW Messer, PF Arndt (2006), Nucleic Acids Research",
+    link: { label: "CorGen homepage", href: "http://corgen.molgen.mpg.de/" },
+  },
+];
+---
+
+<Base title="Resources — Messer Lab" description="Computational tools and software from the Messer Lab." current="Resources" composition="tools">
+  <PageHeader title="Resources" subtitle="Computational tools and software" />
+
+  <main class="page-body">
+    <div class="container">
+      {tools.map((t) => (
+        <div class="res-card">
+          <h3>{t.name}</h3>
+          <p>{t.desc}</p>
+          {t.ref && <p class="ref"><strong>Reference:</strong> <em>{t.ref}</em></p>}
+          {t.link && <a href={t.link.href}>{t.link.label} &rarr;</a>}
+        </div>
+      ))}
+    </div>
+  </main>
+</Base>
+
+<style>
+  .page-body { padding: 3rem 0 4rem; }
+  .res-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-left: var(--grid-weight) solid var(--blue);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .res-card h3 { font-family: var(--font-serif); margin-bottom: 0.5rem; }
+  .res-card p { font-size: 0.925rem; color: var(--gray-600); margin-bottom: 0.5rem; }
+  .res-card .ref { font-size: 0.875rem; }
+  .res-card a { font-size: 0.85rem; font-weight: 600; }
+</style>

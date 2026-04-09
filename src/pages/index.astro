@@ -1,0 +1,221 @@
+---
+import Base from "../layouts/Base.astro";
+import PopulationGrid from "../components/PopulationGrid.astro";
+---
+
+<Base title="Messer Lab — Cornell University" current="Home" composition="home">
+  <div class="hero-row">
+    <div class="hero-text">
+      <div class="hero-block">
+        <h1>Messer Lab</h1>
+        <p class="hero-sub">Evolutionary Biology &amp; Population Genetics</p>
+        <p class="hero-aff">Department of Computational Biology &middot; Cornell University</p>
+      </div>
+
+      <div class="intro" id="about">
+        <h2>Research</h2>
+        <p>We are interested in a broad range of topics in evolutionary biology and population genetics. Our research focuses on rapid evolutionary processes, CRISPR gene drives, selective sweeps, population genomic inference methods, and the development of the <a href="/slim">SLiM simulation framework</a>.</p>
+        <p>Our work combines theoretical modeling, computational methods, and experimental approaches to understand how populations evolve and adapt. We develop new statistical methods for population genomic inference and build simulation tools that are used by researchers worldwide.</p>
+      </div>
+    </div>
+
+    <div class="hero-viz">
+      <PopulationGrid />
+    </div>
+  </div>
+
+  <div class="home-section">
+    <h2>Research Areas</h2>
+    <div class="areas">
+      <article class="card">
+        <div class="stripe stripe-red"></div>
+        <h3>Gene Drives</h3>
+        <p>Designing and modeling CRISPR-based gene drive systems for population modification and suppression, including toxin-antidote systems and spatial dynamics.</p>
+      </article>
+      <article class="card">
+        <div class="stripe stripe-blue"></div>
+        <h3>Selective Sweeps</h3>
+        <p>Developing methods to detect and characterize hard and soft selective sweeps from population genomic data, and understanding rapid adaptation.</p>
+      </article>
+      <article class="card">
+        <div class="stripe stripe-yellow"></div>
+        <h3>SLiM Framework</h3>
+        <p>Building and maintaining SLiM, a widely-used evolutionary simulation framework for forward-time population genetic modeling with complex scenarios.</p>
+      </article>
+      <article class="card">
+        <div class="stripe stripe-red"></div>
+        <h3>Population Genomics</h3>
+        <p>Statistical methods for inference from population genomic data, including the McDonald-Kreitman test, coalescent analysis, and machine learning approaches.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="home-section">
+    <h2>Recent Highlights</h2>
+    <div class="news">
+      <article class="news-item">
+        <span class="news-year">2026</span>
+        <p><strong>Nature Plants</strong> &mdash; Seed dormancy shapes gene drive dynamics in plants.</p>
+      </article>
+      <article class="news-item">
+        <span class="news-year">2025</span>
+        <p><strong>Science</strong> &mdash; Adaptations to water stress and pastoralism in the Turkana of northwest Kenya.</p>
+      </article>
+      <article class="news-item">
+        <span class="news-year">2025</span>
+        <p><strong>Mol. Biol. Evol.</strong> &mdash; SLiM 5: Eco-evolutionary simulations across multiple chromosomes and full genomes.</p>
+      </article>
+      <article class="news-item">
+        <span class="news-year">2025</span>
+        <p><strong>PLoS Comp. Biol.</strong> &mdash; Gaussian process emulation for modeling dengue outbreak dynamics.</p>
+      </article>
+    </div>
+    <a href="/publications" class="section-link">All publications &rarr;</a>
+  </div>
+
+  <div class="home-section">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Contact</h2>
+        <p class="contact-name">Philipp W. Messer</p>
+        <p class="contact-title">Professor</p>
+        <p>Department of Computational Biology<br />Cornell University</p>
+        <p>404A Atkinson Hall<br />Ithaca, NY 14853</p>
+        <p><a href="mailto:messer@cornell.edu">messer@cornell.edu</a></p>
+      </div>
+      <div class="contact-cta">
+        <h3>Join the Lab</h3>
+        <p>We are always looking for motivated students and postdocs. If you are interested in joining the lab, please <a href="/jobs">see open positions</a> or contact Philipp directly.</p>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  /* --- Hero block with red left-border connecting to accent cell --- */
+  .hero-block {
+    padding-left: 2rem;
+    border-left: 6px solid var(--red);
+    margin-bottom: 3rem;
+  }
+  .hero-block h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+  }
+  .hero-sub {
+    font-family: var(--font-serif);
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-style: italic;
+    color: var(--gray-800);
+    margin-bottom: 0.5rem;
+  }
+  .hero-aff {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--red);
+    letter-spacing: 0.04em;
+    font-variant: small-caps;
+    text-transform: lowercase;
+  }
+
+  /* --- Hero row: text left, sweep viz right (flush against right edge) --- */
+  .hero-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0;
+    align-items: stretch;
+    margin-bottom: 3rem;
+  }
+  .hero-text { min-width: 0; }
+  .hero-viz {
+    display: flex;
+    align-items: stretch;
+    margin-right: calc(-1 * clamp(2rem, 5vw, 4.5rem)); /* Flush to right edge of content cell */
+  }
+
+  /* --- Section spacing (no backgrounds, no .section wrapper) --- */
+  .home-section {
+    margin-bottom: 3rem;
+  }
+
+  .intro { max-width: 760px; }
+  .intro p { margin-bottom: 1rem; color: var(--gray-800); font-size: 1.05rem; }
+
+  /* --- Research area cards --- */
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .stripe {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: var(--grid-weight);
+  }
+  .stripe-red { background: var(--red); }
+  .stripe-blue { background: var(--blue); }
+  .stripe-yellow { background: var(--yellow); }
+  .card h3 { font-family: var(--font-serif); }
+  .card p { font-size: 0.925rem; color: var(--gray-600); line-height: 1.6; }
+
+  /* --- News items --- */
+  .news { margin-top: 1rem; }
+  .news-item {
+    display: flex;
+    gap: 1.25rem;
+    align-items: baseline;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .news-year {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--red);
+    min-width: 3.5rem;
+    letter-spacing: 0.03em;
+  }
+  .news-item p { font-size: 0.95rem; color: var(--gray-800); }
+
+  /* --- Contact --- */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  .contact-name {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.15rem;
+  }
+  .contact-title { color: var(--gray-600); margin-bottom: 1rem; }
+  .contact-info p { margin-bottom: 0.5rem; }
+  .contact-cta {
+    background: var(--gray-50);
+    border-left: var(--grid-weight) solid var(--blue);
+    padding: 1.5rem 2rem;
+  }
+  .contact-cta h3 { font-family: var(--font-serif); color: var(--blue); }
+  .contact-cta p { margin-top: 0.5rem; color: var(--gray-800); }
+
+  @media (max-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .hero-row { grid-template-columns: 1fr; }
+    .hero-viz { display: none; }
+  }
+  @media (max-width: 600px) {
+    .hero-block h1 { font-size: 2rem; }
+    .areas { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,225 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+---
+
+<Base title="SLiM — Messer Lab" description="SLiM: a free, open-source evolutionary simulation framework for population genetics." current="SLiM" composition="slim">
+  <PageHeader title="SLiM" subtitle="Evolutionary Simulation Framework" />
+
+  <main class="page-body">
+    <div class="container">
+
+      <div class="slim-hero">
+        <div>
+          <img src="https://i0.wp.com/benhaller.com/slim/icon/SLiM_1024.jpg" alt="SLiM logo" class="slim-logo" loading="lazy" />
+        </div>
+        <div>
+          <h2>About SLiM</h2>
+          <p>SLiM is a free, open-source evolutionary simulation framework that combines a powerful engine for population genetic simulations with the capability of modeling arbitrarily complex evolutionary scenarios. It uses a custom scripting language called Eidos that provides interactive control over virtually every aspect of a simulation.</p>
+          <p>SLiM is optimized for modeling entire chromosomes in large populations. It is released under the GNU General Public License version 3.</p>
+          <span class="version-badge">Version 5.1</span>
+        </div>
+      </div>
+
+      <h2>Downloads</h2>
+      <div class="downloads">
+        <a href="https://github.com/MesserLab/SLiM/releases/download/v5.1/SLiM_OSX_Installer.pkg" class="dl-card">macOS Installer (.pkg)</a>
+        <a href="https://github.com/MesserLab/SLiM/releases/download/v5.1/SLiM.zip" class="dl-card">Source Code (.zip)</a>
+        <a href="https://github.com/MesserLab/SLiM/releases/download/v5.1/SLiM_Manual.pdf" class="dl-card">SLiM Manual (PDF)</a>
+        <a href="https://github.com/MesserLab/SLiM/releases/download/v5.1/Eidos_Manual.pdf" class="dl-card">Eidos Manual (PDF)</a>
+        <a href="https://github.com/MesserLab/SLiM/releases/download/v5.1/SLiMEidosRefSheets.zip" class="dl-card">Reference Sheets (ZIP)</a>
+        <a href="https://github.com/MesserLab/SLiM/releases/download/v4.2.2/SLiM_Recipes.zip" class="dl-card">SLiM Recipes (ZIP)</a>
+      </div>
+
+      <h2 class="mt">SLiMgui</h2>
+      <p class="body-text">With the SLiMgui graphical modeling environment (compatible with macOS, Linux, and Windows), you can visualize your simulation as it runs and examine its parameters in real-time, allowing for much easier simulation development.</p>
+      <img src="https://messerlab.org/wp-content/uploads/2021/12/slimgui_screenshot.jpg" alt="SLiMgui screenshot showing a CRISPR/Cas9 gene drive simulation with population structure, genetic variation, and individual fitness visualization" class="screenshot" loading="lazy" />
+
+      <h2 class="mt">Community</h2>
+      <div class="resources">
+        <div class="res-card">
+          <h3>GitHub Repository</h3>
+          <p>Source code, issue tracking, and contributions.</p>
+          <a href="https://github.com/MesserLab/SLiM">github.com/MesserLab/SLiM &rarr;</a>
+        </div>
+        <div class="res-card">
+          <h3>SLiM-Extras</h3>
+          <p>Community-contributed recipes, scripts, and examples.</p>
+          <a href="https://github.com/MesserLab/SLiM-Extras">github.com/MesserLab/SLiM-Extras &rarr;</a>
+        </div>
+        <div class="res-card">
+          <h3>slim-announce</h3>
+          <p>Low-volume announcements list (read-only).</p>
+          <a href="https://groups.google.com/g/slim-announce">Subscribe &rarr;</a>
+        </div>
+        <div class="res-card">
+          <h3>slim-discuss</h3>
+          <p>Community discussion and user questions.</p>
+          <a href="https://groups.google.com/g/slim-discuss">Subscribe &rarr;</a>
+        </div>
+      </div>
+
+      <h2 class="mt">More</h2>
+      <div class="subpages">
+        <a href="/slim/workshops" class="subpage-card">
+          <h3>Workshops</h3>
+          <p>Upcoming &amp; past workshops, exercise materials, and how to host one.</p>
+        </a>
+        <a href="/slim/videos" class="subpage-card">
+          <h3>Videos</h3>
+          <p>Introductory talks, power-user tutorials, and technical deep dives.</p>
+        </a>
+        <a href="/slim/news" class="subpage-card">
+          <h3>News</h3>
+          <p>Complete release history from SLiM 2.0 through 5.1.</p>
+        </a>
+        <a href="/slim/branding" class="subpage-card">
+          <h3>Icon &amp; Branding</h3>
+          <p>SLiM icon, QR code, and typeface assets for download.</p>
+        </a>
+      </div>
+
+      <h2 class="mt">Citation</h2>
+      <p class="body-text">If you use SLiM in your research, please cite the appropriate paper(s):</p>
+      <div class="pubs">
+        <div class="pub">
+          <span class="pub-title">SLiM 5: Eco-evolutionary simulations across multiple chromosomes and full genomes.</span>
+          BC Haller, PL Ralph, PW Messer. <em>Molecular Biology and Evolution</em> 43(1), 2025.
+          <a href="https://doi.org/10.1093/molbev/msaf313">DOI &rarr;</a>
+        </div>
+        <div class="pub">
+          <span class="pub-title">SLiM 4: Multispecies eco-evolutionary modeling.</span>
+          BC Haller, PW Messer. <em>The American Naturalist</em> 201(5), E127&ndash;E139, 2023.
+          <a href="https://doi.org/10.1086/723601">DOI &rarr;</a>
+        </div>
+        <div class="pub">
+          <span class="pub-title">SLiM 3: Forward genetic simulations beyond the Wright&ndash;Fisher model.</span>
+          BC Haller, PW Messer. <em>Molecular Biology and Evolution</em> 36(3), 632&ndash;637, 2019.
+          <a href="https://doi.org/10.1093/molbev/msy228">DOI &rarr;</a>
+        </div>
+        <div class="pub">
+          <span class="pub-title">Tree-sequence recording in SLiM opens new horizons for forward-time simulation of whole genomes.</span>
+          BC Haller, J Galloway, J Kelleher, PW Messer, PL Ralph. <em>Molecular Ecology Resources</em> 19(2), 552&ndash;566, 2019.
+          <a href="https://doi.org/10.1111/1755-0998.12968">DOI &rarr;</a>
+        </div>
+        <div class="pub">
+          <span class="pub-title">Evolutionary modeling in SLiM 3 for beginners.</span>
+          BC Haller, PW Messer. <em>Molecular Biology and Evolution</em> 36(5), 1101&ndash;1109, 2019.
+          <a href="https://doi.org/10.1093/molbev/msy237">DOI &rarr;</a>
+        </div>
+        <div class="pub">
+          <span class="pub-title">SLiM 2: Flexible, interactive forward genetic simulations.</span>
+          BC Haller, PW Messer. <em>Molecular Biology and Evolution</em> 34(1), 230&ndash;240, 2017.
+          <a href="http://mbe.oxfordjournals.org/content/34/1/230">DOI &rarr;</a>
+        </div>
+        <div class="pub">
+          <span class="pub-title">SLiM: Simulating evolution with selection and linkage.</span>
+          PW Messer. <em>Genetics</em> 194(4), 1037&ndash;1039, 2013.
+          <a href="http://www.genetics.org/content/194/4/1037.abstract">DOI &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</Base>
+
+<style>
+  .page-body { padding: 3rem 0 4rem; }
+  .mt { margin-top: 3rem; }
+  .body-text { margin-bottom: 1rem; color: var(--gray-800); }
+
+  .slim-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-bottom: 3rem;
+  }
+  .slim-logo {
+    max-width: 300px;
+    border: var(--grid-weight) solid var(--grid-line);
+  }
+  .slim-hero p { color: var(--gray-800); margin-bottom: 1rem; }
+  .version-badge {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 2px;
+    letter-spacing: 0.03em;
+  }
+
+  .downloads {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .dl-card {
+    border: 1px solid var(--gray-200);
+    padding: 1rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--black);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .dl-card:hover {
+    border-color: var(--red);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    color: var(--red);
+  }
+
+  .screenshot {
+    border: var(--grid-weight) solid var(--grid-line);
+    margin: 1rem 0;
+  }
+
+  .resources, .subpages {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .res-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-left: var(--grid-weight) solid var(--blue);
+    padding: 1.5rem;
+  }
+  .res-card h3 { font-family: var(--font-serif); margin-bottom: 0.5rem; }
+  .res-card p { font-size: 0.925rem; color: var(--gray-600); margin-bottom: 0.5rem; }
+  .res-card a { font-size: 0.85rem; font-weight: 600; }
+
+  .subpage-card {
+    border: 1px solid var(--gray-200);
+    padding: 1.5rem;
+    color: var(--black);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .subpage-card:hover {
+    border-color: var(--red);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    color: var(--black);
+  }
+  .subpage-card h3 {
+    font-family: var(--font-serif);
+    margin-bottom: 0.35rem;
+    color: var(--red);
+  }
+  .subpage-card p { font-size: 0.9rem; color: var(--gray-600); }
+
+  .pubs { display: flex; flex-direction: column; gap: 0.5rem; }
+  .pub {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 0.925rem;
+    line-height: 1.55;
+  }
+  .pub-title { font-weight: 600; }
+  .pub a { font-size: 0.8rem; font-weight: 500; }
+
+  @media (max-width: 900px) {
+    .slim-hero { grid-template-columns: 1fr; }
+  }
+</style>

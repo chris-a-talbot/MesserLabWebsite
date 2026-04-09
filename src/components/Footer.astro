@@ -1,0 +1,86 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="footer-name">Messer Lab</span>
+        <p>Cornell University<br />Department of Computational Biology</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="/people">People</a></li>
+          <li><a href="/publications">Publications</a></li>
+          <li><a href="/slim">SLiM Software</a></li>
+          <li><a href="/resources">Resources</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>More</h4>
+        <ul>
+          <li><a href="/teaching">Teaching</a></li>
+          <li><a href="/press">Press</a></li>
+          <li><a href="/jobs">Jobs</a></li>
+          <li><a href="https://github.com/MesserLab">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {year} Messer Lab, Cornell University &middot; Web design by <a href="https://chris-a-talbot.com">Christopher Talbot</a></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--black);
+    color: var(--gray-400);
+    padding: 3rem 2rem 1.5rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
+  }
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .footer-name {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.5; }
+  .footer-col h4 {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gray-600);
+    margin-bottom: 0.75rem;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--gray-400);
+    padding: 0.2rem 0;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gray-800);
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 900px) {
+    .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+</style>

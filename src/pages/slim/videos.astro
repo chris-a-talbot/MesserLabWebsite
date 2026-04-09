@@ -1,0 +1,110 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+
+interface Video {
+  title: string;
+  speaker: string;
+  duration: string;
+  url: string;
+  description: string;
+}
+
+const videos: Video[] = [
+  {
+    title: "An Introduction to SLiM",
+    speaker: "Ben Haller",
+    duration: "1 hour",
+    url: "http://benhaller.com/slim/V_SLiMIntro_1080p.mp4",
+    description: "An introductory talk about SLiM, first presented during the Modeling & Theory in Population Biology series in 2024.",
+  },
+  {
+    title: "SLiMgui Power-User Features, Part I",
+    speaker: "Ben Haller",
+    duration: "43 minutes",
+    url: "http://benhaller.com/slim/V_SLiMguiPowerUser1_1080p.mp4",
+    description: "Creating FST plots in two-subpopulation neutral models with vicariance and secondary contact.",
+  },
+  {
+    title: "SLiMgui Power-User Features, Part II",
+    speaker: "Ben Haller",
+    duration: "21 minutes",
+    url: "http://benhaller.com/slim/V_SLiMguiPowerUser2_1080p.mp4",
+    description: "Constructing linkage disequilibrium plots along chromosomes in selective sweep models.",
+  },
+  {
+    title: "SLiMgui Power-User Features, Part III",
+    speaker: "Ben Haller",
+    duration: "31 minutes",
+    url: "http://benhaller.com/slim/V_SLiMguiPowerUser3_1080p.mp4",
+    description: "Visualizing individuals in spatial models with relatedness and spatial clustering.",
+  },
+  {
+    title: "A Practical Introduction to the Tree Sequence",
+    speaker: "Peter Ralph",
+    duration: "24 minutes",
+    url: "http://benhaller.com/workshops/PeterRalph_tskit_intro.mp4",
+    description: "A fairly short talk about the tree sequence data structure, both in the abstract and as used in SLiM simulations.",
+  },
+  {
+    title: "A Walk Through the Gardens of SLiM",
+    speaker: "Ben Haller",
+    duration: "1.2 hours",
+    url: "http://benhaller.com/slim/V_GardensOfSLiM_1080p.mp4",
+    description: "A look at how SLiM works under the hood, exploring the C++ internals behind SLiM and Eidos.",
+  },
+];
+---
+
+<Base title="SLiM Videos — Messer Lab" description="Video tutorials and talks about SLiM." current="SLiM" composition="slim">
+  <PageHeader title="SLiM Videos" subtitle="Tutorials, talks, and deep dives" />
+
+  <main class="page-body">
+    <div class="container">
+
+      <p class="back-link"><a href="/slim">&larr; Back to SLiM</a></p>
+
+      {videos.map((v) => (
+        <div class="video-card">
+          <div class="video-header">
+            <h3>{v.title}</h3>
+            <div class="video-meta">
+              <span class="video-speaker">{v.speaker}</span>
+              <span class="video-duration">{v.duration}</span>
+            </div>
+          </div>
+          <p>{v.description}</p>
+          <a href={v.url}>Watch video &rarr;</a>
+        </div>
+      ))}
+
+    </div>
+  </main>
+</Base>
+
+<style>
+  .page-body { padding: 3rem 0 4rem; }
+  .back-link { margin-bottom: 2rem; }
+  .back-link a { font-size: 0.875rem; font-weight: 600; }
+
+  .video-card {
+    border: 1px solid var(--gray-200);
+    border-left: var(--grid-weight) solid var(--blue);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .video-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .video-card h3 { font-family: var(--font-serif); font-size: 1.1rem; }
+  .video-meta { display: flex; gap: 1rem; font-size: 0.8rem; color: var(--gray-600); flex-shrink: 0; }
+  .video-speaker { font-weight: 500; }
+  .video-duration { color: var(--gray-400); }
+  .video-card p { font-size: 0.925rem; color: var(--gray-600); margin-bottom: 0.5rem; }
+  .video-card a { font-size: 0.85rem; font-weight: 600; }
+</style>

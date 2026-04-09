@@ -1,0 +1,332 @@
+---
+// PopulationGrid.astro
+// Ambient spatial selective sweep visualization with a living, breathing edge.
+// Right-aligned grid where row lengths slowly shift over time, correlated
+// between neighbors to maintain a smooth wave shape. Cells fade in/out
+// at the boundary. Tapers to shortest rows at top and bottom.
+---
+
+<div class="population-grid" id="pop-grid">
+  <canvas id="pop-canvas" aria-hidden="true"></canvas>
+</div>
+
+<style>
+  .population-grid {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  canvas {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: block;
+  }
+</style>
+
+<script>
+  const NEUTRAL: [number, number, number]     = [242, 194, 48];
+  const DELETERIOUS: [number, number, number] = [179, 27, 27];
+  const BENEFICIAL: [number, number, number]  = [51, 80, 160];
+
+  interface Cell {
+    row: number;
+    col: number;       // absolute column position (right-aligned)
+    r: number; g: number; b: number;
+    allele: number;
+    fitness: number;
+    opacity: number;    // 0–1, for fade in/out at boundary
+  }
+
+  interface Sweep {
+    id: number;
+    originRow: number;
+    originCol: number;
+    radius: number;
+    speed: number;
+    strength: number;
+  }
+
+  function lerp3(a: [number, number, number], b: [number, number, number], t: number): [number, number, number] {
+    const tc = Math.max(0, Math.min(1, t));
+    return [a[0] + (b[0] - a[0]) * tc, a[1] + (b[1] - a[1]) * tc, a[2] + (b[2] - a[2]) * tc];
+  }
+
+  function fitnessColor(f: number): [number, number, number] {
+    if (f < 0.4) return lerp3(DELETERIOUS, NEUTRAL, f / 0.4);
+    if (f > 0.6) return lerp3(NEUTRAL, BENEFICIAL, (f - 0.6) / 0.4);
+    return [...NEUTRAL];
+  }
+
+  function smoothstep(t: number): number {
+    const c = Math.max(0, Math.min(1, t));
+    return c * c * (3 - 2 * c);
+  }
+
+  function initSweepSim(): (() => void) | undefined {
+    const wrapper = document.getElementById("pop-grid");
+    const canvas = document.getElementById("pop-canvas") as HTMLCanvasElement | null;
+    if (!wrapper || !canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const CELL_SIZE = 11;
+    const GAP = 2;
+    const MIN_COLS = 4;
+    const MAX_COLS = 16;
+    const FADE_SPEED = 0.08;
+
+    let rows = 0;
+    let maxCols = 0;
+    let canvasW = 0;
+    let canvasH = 0;
+
+    // Continuous row lengths (float) and their targets
+    let rowLengthsFloat: number[] = [];
+    // The actual cell grid — keyed by "row,col"
+    let cellMap = new Map<string, Cell>();
+
+    const sweeps: Sweep[] = [];
+    let sweepId = 1;
+
+    // Taper envelope: shortest at top/bottom, fullest in middle
+    function taperEnvelope(r: number, total: number): number {
+      const taperFrac = 0.22;
+      const taperRows = Math.max(2, Math.floor(total * taperFrac));
+      let env = 1;
+      if (r < taperRows) env = r / taperRows;
+      else if (r >= total - taperRows) env = (total - 1 - r) / taperRows;
+      return smoothstep(env);
+    }
+
+    function buildGrid(): void {
+      const containerH = wrapper!.getBoundingClientRect().height;
+      if (containerH < 20) return;
+
+      const newRows = Math.floor((containerH - GAP) / (CELL_SIZE + GAP));
+      if (newRows < 4) return;
+
+      // If row count changed, reinitialize
+      if (newRows !== rows) {
+        rows = newRows;
+        const phase = Math.random() * Math.PI * 2;
+        rowLengthsFloat = [];
+        for (let r = 0; r < rows; r++) {
+          const env = taperEnvelope(r, rows);
+          const wave = Math.sin(r * 0.4 + phase) * 0.3 + Math.sin(r * 0.9 + phase * 1.6) * 0.15;
+          const base = 0.5 + wave + (Math.random() - 0.5) * 0.08;
+          rowLengthsFloat.push((MIN_COLS + (MAX_COLS - MIN_COLS) * Math.max(0, Math.min(1, base))) * env);
+        }
+        cellMap.clear();
+      }
+
+      maxCols = MAX_COLS;
+      canvasW = maxCols * (CELL_SIZE + GAP) + GAP;
+      canvasH = rows * (CELL_SIZE + GAP) + GAP;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas!.width = canvasW * dpr;
+      canvas!.height = canvasH * dpr;
+      canvas!.style.width = canvasW + "px";
+      canvas!.style.height = canvasH + "px";
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      wrapper!.style.width = canvasW + "px";
+    }
+
+    function ensureCells(): void {
+      // For each row, ensure we have cells for columns up to ceil(rowLengthsFloat)
+      // Right-aligned: cells occupy the rightmost columns
+      for (let r = 0; r < rows; r++) {
+        const targetCols = Math.ceil(rowLengthsFloat[r]);
+        const startCol = maxCols - targetCols;
+
+        // Add missing cells
+        for (let c = startCol; c < maxCols; c++) {
+          const key = `${r},${c}`;
+          if (!cellMap.has(key)) {
+            const rand = Math.random();
+            let fitness: number;
+            if (rand < 0.08) fitness = 0.1 + Math.random() * 0.25;
+            else if (rand < 0.15) fitness = 0.62 + Math.random() * 0.18;
+            else fitness = 0.32 + Math.random() * 0.36;
+            const [cr, cg, cb] = fitnessColor(fitness);
+            cellMap.set(key, { row: r, col: c, r: cr, g: cg, b: cb, allele: 0, fitness, opacity: 0 });
+          }
+        }
+      }
+    }
+
+    function draw(): void {
+      ctx!.clearRect(0, 0, canvasW, canvasH);
+
+      for (const cell of cellMap.values()) {
+        if (cell.opacity <= 0.01) continue;
+        const x = GAP + cell.col * (CELL_SIZE + GAP);
+        const y = GAP + cell.row * (CELL_SIZE + GAP);
+        ctx!.globalAlpha = cell.opacity;
+        ctx!.fillStyle = `rgb(${Math.round(cell.r)},${Math.round(cell.g)},${Math.round(cell.b)})`;
+        ctx!.fillRect(x, y, CELL_SIZE, CELL_SIZE);
+      }
+      ctx!.globalAlpha = 1;
+    }
+
+    function tick(): void {
+      // --- Animate row lengths: correlated random walk ---
+      // Generate one shared noise impulse per tick, then propagate it
+      // spatially with a blur — this keeps neighbors correlated while
+      // maintaining genuine stochastic growth and shrinkage.
+
+      // Step 1: Independent random nudges (the raw stochasticity)
+      const nudges = new Float64Array(rows);
+      for (let r = 0; r < rows; r++) {
+        nudges[r] = (Math.random() - 0.5) * 0.35;
+      }
+
+      // Step 2: Spatial blur of nudges (correlation without convergence)
+      // This smooths the *change*, not the values — so the shape stays
+      // wavy but the waviness evolves smoothly.
+      const blurred = new Float64Array(rows);
+      for (let r = 0; r < rows; r++) {
+        let sum = nudges[r] * 3;
+        let weight = 3;
+        if (r > 0) { sum += nudges[r - 1] * 2; weight += 2; }
+        if (r > 1) { sum += nudges[r - 2]; weight += 1; }
+        if (r < rows - 1) { sum += nudges[r + 1] * 2; weight += 2; }
+        if (r < rows - 2) { sum += nudges[r + 2]; weight += 1; }
+        blurred[r] = sum / weight;
+      }
+
+      // Step 3: Apply blurred nudges with envelope clamping
+      for (let r = 0; r < rows; r++) {
+        const env = taperEnvelope(r, rows);
+        const maxForRow = (MIN_COLS + (MAX_COLS - MIN_COLS)) * env;
+        const minForRow = Math.max(0.5, 2 * env);
+
+        rowLengthsFloat[r] += blurred[r];
+        rowLengthsFloat[r] = Math.max(minForRow, Math.min(maxForRow, rowLengthsFloat[r]));
+      }
+
+      // Ensure cells exist for current lengths
+      ensureCells();
+
+      // --- Fade cells in/out at boundary ---
+      for (const [key, cell] of cellMap) {
+        const cols = rowLengthsFloat[cell.row];
+        const startCol = maxCols - Math.ceil(cols);
+
+        if (cell.col >= startCol) {
+          // Cell should be visible — check if it's the edge cell
+          const fractionalStart = maxCols - cols;
+          if (cell.col === startCol && fractionalStart > startCol) {
+            // Partial cell at the edge — fade proportional to coverage
+            const coverage = 1 - (fractionalStart - startCol);
+            cell.opacity += (coverage - cell.opacity) * FADE_SPEED * 2;
+          } else {
+            // Fully inside — fade in
+            cell.opacity += (1 - cell.opacity) * FADE_SPEED;
+          }
+        } else {
+          // Cell should be fading out
+          cell.opacity += (0 - cell.opacity) * FADE_SPEED;
+          // Remove fully invisible cells
+          if (cell.opacity < 0.01) {
+            cellMap.delete(key);
+          }
+        }
+      }
+
+      // --- Selective sweep dynamics ---
+      for (let s = sweeps.length - 1; s >= 0; s--) {
+        const sw = sweeps[s];
+        sw.radius += sw.speed;
+
+        for (const cell of cellMap.values()) {
+          const dr = cell.row - sw.originRow;
+          const dc = cell.col - sw.originCol;
+          const dist = Math.sqrt(dr * dr + dc * dc);
+
+          if (dist <= sw.radius && cell.allele !== sw.id) {
+            cell.allele = sw.id;
+            const edge = Math.max(0, 1 - dist / (sw.radius + 0.5));
+            cell.fitness += (0.6 + sw.strength * 0.4 * edge - cell.fitness) * 0.2;
+          } else if (dist <= sw.radius) {
+            cell.fitness += (0.7 + sw.strength * 0.3 - cell.fitness) * 0.03;
+          }
+        }
+
+        if (sw.radius > rows * 1.5) sweeps.splice(s, 1);
+      }
+
+      // --- Neutral drift + deleterious ---
+      for (const cell of cellMap.values()) {
+        cell.fitness += (Math.random() - 0.5) * 0.006;
+        cell.fitness = Math.max(0.05, Math.min(0.95, cell.fitness));
+
+        if (Math.random() < 0.0015) {
+          cell.fitness = Math.max(0.05, cell.fitness - 0.2 - Math.random() * 0.15);
+          cell.allele = 0;
+        }
+
+        if (cell.allele > 0 && cell.fitness > 0.62) {
+          cell.fitness += (0.5 - cell.fitness) * 0.004;
+        }
+
+        const [cr, cg, cb] = fitnessColor(cell.fitness);
+        cell.r = cr; cell.g = cg; cell.b = cb;
+      }
+
+      // --- New sweep ---
+      if (Math.random() < 0.012 && sweeps.length < 2) {
+        const r = Math.floor(Math.random() * rows);
+        const cols = Math.round(rowLengthsFloat[r]);
+        if (cols > 0) {
+          const startCol = maxCols - cols;
+          const c = startCol + Math.floor(Math.random() * cols);
+          sweeps.push({
+            id: sweepId++, originRow: r, originCol: c,
+            radius: 0.5, speed: 0.12 + Math.random() * 0.18,
+            strength: 0.5 + Math.random() * 0.5,
+          });
+        }
+      }
+    }
+
+    buildGrid();
+    ensureCells();
+    // Warm up opacities
+    for (const cell of cellMap.values()) cell.opacity = 1;
+
+    const resizeObserver = new ResizeObserver(() => { buildGrid(); draw(); });
+    resizeObserver.observe(wrapper);
+
+    let rafId = 0;
+    let lastTime = 0;
+
+    function animate(now: number): void {
+      rafId = requestAnimationFrame(animate);
+      if (now - lastTime < 200) return;
+      lastTime = now;
+      tick();
+      draw();
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      for (let i = 0; i < 15; i++) tick();
+      draw();
+      return () => resizeObserver.disconnect();
+    }
+
+    draw();
+    rafId = requestAnimationFrame(animate);
+
+    return () => { cancelAnimationFrame(rafId); resizeObserver.disconnect(); };
+  }
+
+  let cleanup: (() => void) | undefined;
+  function start(): void { cleanup?.(); cleanup = initSweepSim(); }
+  start();
+  document.addEventListener("astro:page-load", start);
+  document.addEventListener("astro:before-swap", () => { cleanup?.(); cleanup = undefined; });
+</script>

@@ -1,0 +1,105 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+---
+
+<Base title="SLiM Icon & Branding — Messer Lab" description="SLiM icon, QR code, and typeface assets." current="SLiM" composition="slim">
+  <PageHeader title="SLiM Icon & Branding" subtitle="Logo, QR code, and typeface assets" />
+
+  <main class="page-body">
+    <div class="container">
+
+      <p class="back-link"><a href="/slim">&larr; Back to SLiM</a></p>
+
+      <p class="body-text">&copy; 2016&ndash;2025 Benjamin C. Haller, All Rights Reserved. Permission is granted for re-use of these graphics for SLiM-related purposes that are respectful and supportive of the SLiM community.</p>
+
+      <div class="brand-grid">
+        <div class="brand-section">
+          <h2>SLiM Icon</h2>
+          <img src="https://i0.wp.com/benhaller.com/slim/icon/SLiM_1024.jpg" alt="SLiM icon" class="brand-preview" loading="lazy" />
+          <ul class="asset-list">
+            <li><a href="http://benhaller.com/slim/icon/SLiM_256.tif">256&times;256 TIFF</a></li>
+            <li><a href="http://benhaller.com/slim/icon/SLiM_256.jpg">256&times;256 JPEG</a></li>
+            <li><a href="http://benhaller.com/slim/icon/SLiM_1024.tif">1024&times;1024 TIFF</a></li>
+            <li><a href="http://benhaller.com/slim/icon/SLiM_1024.jpg">1024&times;1024 JPEG</a></li>
+            <li><a href="http://benhaller.com/slim/icon/SLiM_vector.pdf">Vector PDF</a></li>
+          </ul>
+        </div>
+
+        <div class="brand-section">
+          <h2>QR Code</h2>
+          <img src="https://i0.wp.com/benhaller.com/slim/icon/SLiM_Home_QR_cropped.png" alt="SLiM QR code" class="brand-preview brand-preview-sm" loading="lazy" />
+          <ul class="asset-list">
+            <li><a href="http://benhaller.com/slim/icon/SLiM_Home_QR.tif">656&times;656 TIFF</a></li>
+            <li><a href="http://benhaller.com/slim/icon/SLiM_Home_QR.png">656&times;656 PNG</a></li>
+            <li><a href="http://benhaller.com/slim/icon/SLiM_Home_QR_transparent_png">656&times;656 PNG (transparent)</a></li>
+          </ul>
+        </div>
+
+        <div class="brand-section">
+          <h2>Icon with QR</h2>
+          <img src="https://i0.wp.com/benhaller.com/slim/icon/SLiM_with_QR_1024.png" alt="SLiM icon with QR code" class="brand-preview" loading="lazy" />
+          <ul class="asset-list">
+            <li><a href="http://benhaller.com/slim/icon/SLiM_with_QR_1024.tif">1024&times;1024 TIFF</a></li>
+            <li><a href="http://benhaller.com/slim/icon/SLiM_with_QR_1024.png">1024&times;1024 PNG</a></li>
+          </ul>
+        </div>
+
+        <div class="brand-section">
+          <h2>Typeface</h2>
+          <img src="https://i0.wp.com/benhaller.com/slim/icon/SLiM_Hoefler.png" alt="SLiM in Hoefler Text" class="brand-preview brand-preview-wide" loading="lazy" />
+          <p class="body-text">The preferred typeface for the SLiM wordmark is Hoefler Text.</p>
+          <ul class="asset-list">
+            <li><a href="http://benhaller.com/slim/icon/SLiM_Hoefler.png">High-resolution PNG</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</Base>
+
+<style>
+  .page-body { padding: 3rem 0 4rem; }
+  .back-link { margin-bottom: 2rem; }
+  .back-link a { font-size: 0.875rem; font-weight: 600; }
+  .body-text { color: var(--gray-800); margin-bottom: 2rem; font-size: 0.925rem; }
+
+  .brand-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+  .brand-section {
+    border: 1px solid var(--gray-200);
+    padding: 1.5rem;
+  }
+  .brand-section h2 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+  .brand-preview {
+    max-width: 200px;
+    border: var(--grid-weight) solid var(--grid-line);
+    margin-bottom: 1rem;
+  }
+  .brand-preview-sm { max-width: 150px; }
+  .brand-preview-wide {
+    max-width: 280px;
+    border: none;
+    background: var(--gray-50);
+    padding: 1rem;
+  }
+
+  .asset-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .asset-list a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.2rem 0;
+  }
+</style>

@@ -1,0 +1,152 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+
+interface Workshop {
+  dates: string;
+  location: string;
+  note?: string;
+}
+
+const upcoming: Workshop[] = [
+  { dates: "May 18–22, 2026", location: "Musée de l'Homme, Paris, France" },
+  { dates: "June 15–19, 2026", location: "University of Tartu, Tartu, Estonia" },
+  { dates: "August 17–21, 2026", location: "University of Iceland, Reykjavík, Iceland" },
+];
+
+const past: Workshop[] = [
+  { dates: "August 11–15, 2025", location: "Natural Resources Institute Finland (LUKE), Helsinki" },
+  { dates: "July 28–August 1, 2025", location: "Universität Wien, Vienna" },
+  { dates: "July 14–18, 2025", location: "Université de Lausanne (UNIL), Lausanne" },
+  { dates: "June 30–July 4, 2025", location: "Université de Rennes, Paimpont, France" },
+  { dates: "March 24–28, 2025", location: "University of Auckland, New Zealand", note: "Led by Anna Clark" },
+  { dates: "October 28–November 1, 2024", location: "American Museum of Natural History, NYC" },
+  { dates: "June 10–14, 2024", location: "University of Edinburgh, Edinburgh" },
+  { dates: "May 27–31, 2024", location: "Marche Polytechnic U./U. of Ferrara, Ancona, Italy" },
+  { dates: "May 13–17, 2024", location: "Globe Institute, Copenhagen" },
+  { dates: "April 29–May 3, 2024", location: "Centre for Palaeogenetics, Stockholm" },
+  { dates: "February 5–9, 2024", location: "UNAM–Juriquilla, Querétaro, México" },
+  { dates: "August 28–September 1, 2023", location: "Harvard University, Cambridge, MA" },
+  { dates: "June 16–20, 2023", location: "University of New Mexico, Albuquerque, NM" },
+  { dates: "March 6–10, 2020", location: "University of Iceland, Reykjavík" },
+  { dates: "January 13–17, 2020", location: "Cornell University, Ithaca, NY" },
+  { dates: "November 4–8, 2019", location: "City University of New York, New York City" },
+  { dates: "September 9–13, 2019", location: "University of East Anglia, Norwich, UK" },
+  { dates: "August 12–16, 2019", location: "Umeå University, Umeå, Sweden" },
+];
+---
+
+<Base title="SLiM Workshops — Messer Lab" description="SLiM workshop schedule, past workshops, and training materials." current="SLiM" composition="slim">
+  <PageHeader title="SLiM Workshops" subtitle="Hands-on training for evolutionary simulation" />
+
+  <main class="page-body">
+    <div class="container">
+
+      <p class="back-link"><a href="/slim">&larr; Back to SLiM</a></p>
+
+      <div class="intro">
+        <p>SLiM workshops are intensive, week-long (Monday through Friday) events that provide hands-on training in evolutionary simulation using SLiM. They are designed for researchers at all levels, from beginners to experienced users, and cover everything from basic modeling concepts to advanced techniques including spatial models, tree-sequence recording, and gene drive simulation.</p>
+        <p>Workshops are free to attend and are hosted by institutions around the world. If you are interested in hosting a SLiM workshop at your institution, please contact Ben Haller.</p>
+      </div>
+
+      <h2>Workshop Materials</h2>
+      <div class="materials">
+        <a href="http://benhaller.com/workshops/workshops_overview.html" class="mat-card">
+          <h3>Workshop Overview</h3>
+          <p>Description of workshop format and content.</p>
+        </a>
+        <a href="http://benhaller.com/workshops/workshops_attendees.html" class="mat-card">
+          <h3>Attendee Information</h3>
+          <p>What to bring and how to prepare.</p>
+        </a>
+        <a href="http://benhaller.com/workshops/workshops.html" class="mat-card">
+          <h3>Exercise Solutions</h3>
+          <p>Downloadable solutions for workshop exercises.</p>
+        </a>
+      </div>
+
+      <img src="https://messerlab.org/wp-content/uploads/2019/08/workshop_2019_sweden_small-1.jpg" alt="First SLiM workshop, Umeå, Sweden, August 2019" class="workshop-photo" loading="lazy" />
+
+      <h2 class="mt">Upcoming Workshops (2026)</h2>
+      <div class="workshop-list">
+        {upcoming.map((w) => (
+          <div class="workshop-item upcoming">
+            <span class="ws-dates">{w.dates}</span>
+            <span class="ws-location">{w.location}</span>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="mt">Past Workshops</h2>
+      <div class="workshop-list">
+        {past.map((w) => (
+          <div class="workshop-item">
+            <span class="ws-dates">{w.dates}</span>
+            <span class="ws-location">
+              {w.location}
+              {w.note && <span class="ws-note"> ({w.note})</span>}
+            </span>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </main>
+</Base>
+
+<style>
+  .page-body { padding: 3rem 0 4rem; }
+  .mt { margin-top: 3rem; }
+  .back-link { margin-bottom: 2rem; }
+  .back-link a { font-size: 0.875rem; font-weight: 600; }
+
+  .intro { max-width: 760px; margin-bottom: 2rem; }
+  .intro p { margin-bottom: 1rem; color: var(--gray-800); font-size: 1.05rem; }
+
+  .materials {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .mat-card {
+    border: 1px solid var(--gray-200);
+    border-left: var(--grid-weight) solid var(--yellow);
+    padding: 1.25rem;
+    color: var(--black);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .mat-card:hover { border-color: var(--red); box-shadow: 0 2px 8px rgba(0,0,0,0.06); color: var(--black); }
+  .mat-card h3 { font-family: var(--font-serif); font-size: 1rem; margin-bottom: 0.25rem; }
+  .mat-card p { font-size: 0.85rem; color: var(--gray-600); }
+
+  .workshop-photo {
+    max-width: 600px;
+    border: var(--grid-weight) solid var(--grid-line);
+    margin-bottom: 1rem;
+  }
+
+  .workshop-list { display: flex; flex-direction: column; }
+  .workshop-item {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 0.925rem;
+    align-items: baseline;
+  }
+  .workshop-item.upcoming { font-weight: 500; }
+  .ws-dates {
+    min-width: 14rem;
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    flex-shrink: 0;
+  }
+  .upcoming .ws-dates { color: var(--red); font-weight: 600; }
+  .ws-note { color: var(--gray-600); font-size: 0.825rem; font-style: italic; }
+
+  @media (max-width: 600px) {
+    .workshop-item { flex-direction: column; gap: 0.15rem; }
+    .ws-dates { min-width: auto; }
+  }
+</style>

@@ -1,0 +1,197 @@
+---
+// ChromosomeBar.astro
+// Ambient SLiM chromosome-view visualization.
+// Renders vertical bars of varying heights in SLiM mutation colors
+// that drift slowly, evoking a population evolving in real time.
+---
+
+<div class="chromosome-bar">
+  <canvas aria-hidden="true"></canvas>
+</div>
+
+<style>
+  .chromosome-bar {
+    width: 100%;
+    height: 40px;
+    background: var(--black, #1a1a1a);
+    overflow: hidden;
+  }
+
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+</style>
+
+<script>
+  interface Mutation {
+    x: number;
+    height: number;
+    color: string;
+    velocity: number;
+  }
+
+  const MUTATION_COUNT = 200;
+  const TARGET_INTERVAL = 125; // ~8fps
+  const COLORS = {
+    neutral: "#F2C230",
+    deleterious: "#B31B1B",
+    beneficial: "#3350A0",
+  } as const;
+
+  function pickColor(): string {
+    const r = Math.random();
+    if (r < 0.7) return COLORS.neutral;
+    if (r < 0.9) return COLORS.deleterious;
+    return COLORS.beneficial;
+  }
+
+  function createMutations(canvasWidth: number): Mutation[] {
+    const mutations: Mutation[] = [];
+    for (let i = 0; i < MUTATION_COUNT; i++) {
+      mutations.push({
+        x: (i / MUTATION_COUNT) * canvasWidth,
+        height: 0.1 + Math.random() * 0.8,
+        color: pickColor(),
+        velocity: 0,
+      });
+    }
+    return mutations;
+  }
+
+  function drawFrame(
+    ctx: CanvasRenderingContext2D,
+    mutations: Mutation[],
+    canvasWidth: number,
+    canvasHeight: number,
+  ): void {
+    ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+    const barWidth = canvasWidth / MUTATION_COUNT;
+
+    for (const m of mutations) {
+      const barHeight = m.height * canvasHeight;
+      ctx.fillStyle = m.color;
+      ctx.fillRect(m.x, canvasHeight - barHeight, barWidth, barHeight);
+    }
+  }
+
+  function initChromosomeBar(): (() => void) | undefined {
+    const wrapper = document.querySelector(".chromosome-bar");
+    if (!wrapper) return;
+
+    const canvas = wrapper.querySelector("canvas");
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    // Size the canvas to match its display size, respecting devicePixelRatio
+    function sizeCanvas(): void {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas!.getBoundingClientRect();
+      canvas!.width = rect.width * dpr;
+      canvas!.height = rect.height * dpr;
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    sizeCanvas();
+
+    const displayWidth = (): number => canvas!.getBoundingClientRect().width;
+    const displayHeight = (): number => canvas!.getBoundingClientRect().height;
+
+    let mutations = createMutations(displayWidth());
+
+    // Resize handling
+    const resizeObserver = new ResizeObserver(() => {
+      sizeCanvas();
+      const w = displayWidth();
+      for (let i = 0; i < mutations.length; i++) {
+        mutations[i].x = (i / MUTATION_COUNT) * w;
+      }
+      // Redraw immediately after resize
+      drawFrame(ctx!, mutations, displayWidth(), displayHeight());
+    });
+    resizeObserver.observe(canvas);
+
+    // Check for reduced motion preference
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+
+    if (prefersReducedMotion.matches) {
+      // Draw one static frame and stop
+      drawFrame(ctx, mutations, displayWidth(), displayHeight());
+      return () => {
+        resizeObserver.disconnect();
+      };
+    }
+
+    // Animation loop, throttled to ~8fps
+    let rafId = 0;
+    let lastTime = 0;
+
+    function animate(now: number): void {
+      rafId = requestAnimationFrame(animate);
+
+      if (now - lastTime < TARGET_INTERVAL) return;
+      lastTime = now;
+
+      const w = displayWidth();
+      const h = displayHeight();
+
+      for (const m of mutations) {
+        // Brownian drift
+        m.velocity += (Math.random() - 0.5) * 0.003;
+        m.height += m.velocity;
+        m.velocity *= 0.95; // damping
+
+        // Clamp height
+        if (m.height < 0.05) {
+          m.height = 0.05;
+          m.velocity = Math.abs(m.velocity);
+        } else if (m.height > 1.0) {
+          m.height = 1.0;
+          m.velocity = -Math.abs(m.velocity);
+        }
+
+        // 0.5% chance of fixation/loss — reset to new random state
+        if (Math.random() < 0.005) {
+          m.height = 0.1 + Math.random() * 0.8;
+          m.color = pickColor();
+          m.velocity = 0;
+        }
+      }
+
+      drawFrame(ctx!, mutations, w, h);
+    }
+
+    rafId = requestAnimationFrame(animate);
+
+    // Cleanup function
+    return () => {
+      cancelAnimationFrame(rafId);
+      resizeObserver.disconnect();
+    };
+  }
+
+  // Track cleanup so we can tear down on navigation
+  let cleanup: (() => void) | undefined;
+
+  function start(): void {
+    cleanup?.();
+    cleanup = initChromosomeBar();
+  }
+
+  // Initialize on first load and on Astro page transitions
+  start();
+
+  document.addEventListener("astro:page-load", () => {
+    start();
+  });
+
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+</script>

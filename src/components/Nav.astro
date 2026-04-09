@@ -1,0 +1,175 @@
+---
+interface Props {
+  current?: string;
+}
+const { current = "" } = Astro.props;
+
+const links = [
+  { href: "/", label: "Home", color: "red" },
+  { href: "/people", label: "People", color: "red" },
+  { href: "/publications", label: "Publications", color: "red" },
+  { href: "/slim", label: "SLiM", color: "blue" },
+  { href: "/resources", label: "Resources", color: "blue" },
+  { href: "/teaching", label: "Teaching", color: "yellow" },
+  { href: "/press", label: "Press", color: "red" },
+  { href: "/jobs", label: "Jobs", color: "yellow" },
+];
+---
+
+<nav class="nav" id="site-nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">
+      <span class="mondrian-icon" aria-hidden="true"></span>
+      <span>Messer Lab</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" id="nav-toggle">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      {links.map(({ href, label, color }) => (
+        <li>
+          <a href={href} class:list={[`nav-${color}`, { active: current === label }]}>{label}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<script>
+  const toggle = document.getElementById("nav-toggle");
+  const links = document.getElementById("nav-links");
+  const nav = document.getElementById("site-nav");
+
+  toggle?.addEventListener("click", () => {
+    links?.classList.toggle("open");
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>(".nav-links a").forEach((a) => {
+    a.addEventListener("click", () => links?.classList.remove("open"));
+  });
+
+  // Re-bind on View Transition page loads
+  document.addEventListener("astro:page-load", () => {
+    const t = document.getElementById("nav-toggle");
+    const l = document.getElementById("nav-links");
+    t?.addEventListener("click", () => l?.classList.toggle("open"));
+    document.querySelectorAll<HTMLAnchorElement>(".nav-links a").forEach((a) => {
+      a.addEventListener("click", () => l?.classList.remove("open"));
+    });
+  });
+</script>
+
+<style>
+  .nav {
+    background: var(--white);
+    height: 64px;
+  }
+  .nav-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--black);
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .nav-brand:hover { color: var(--black); }
+
+  /* Mini Mondrian icon via CSS gradients */
+  .mondrian-icon {
+    display: block;
+    width: 34px;
+    height: 28px;
+    flex-shrink: 0;
+    background:
+      /* Row 1 */
+      linear-gradient(var(--red), var(--red)) 1px 1px / 14px 10px no-repeat,
+      linear-gradient(var(--yellow), var(--yellow)) 17px 1px / 6px 10px no-repeat,
+      linear-gradient(var(--white), var(--white)) 25px 1px / 10px 10px no-repeat,
+      /* Row 2 */
+      linear-gradient(var(--white), var(--white)) 1px 13px / 14px 6px no-repeat,
+      linear-gradient(var(--blue), var(--blue)) 17px 13px / 6px 6px no-repeat,
+      linear-gradient(var(--white), var(--white)) 25px 13px / 10px 6px no-repeat,
+      /* Row 3 */
+      linear-gradient(var(--white), var(--white)) 1px 21px / 14px 8px no-repeat,
+      linear-gradient(var(--blue), var(--blue)) 17px 21px / 6px 8px no-repeat,
+      linear-gradient(var(--yellow), var(--yellow)) 25px 21px / 10px 8px no-repeat,
+      /* Grid */
+      linear-gradient(var(--grid-line), var(--grid-line));
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .nav-links a {
+    display: block;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-800);
+    border-radius: 2px;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  /* Colored box hover/active per semantic group */
+  .nav-links a.nav-red:hover,
+  .nav-links a.nav-red.active {
+    background: var(--red);
+    color: var(--white);
+  }
+  .nav-links a.nav-blue:hover,
+  .nav-links a.nav-blue.active {
+    background: var(--blue);
+    color: var(--white);
+  }
+  .nav-links a.nav-yellow:hover,
+  .nav-links a.nav-yellow.active {
+    background: var(--yellow);
+    color: var(--black);
+  }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--black);
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  @media (max-width: 900px) {
+    .nav-toggle { display: flex; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 64px;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-bottom: var(--grid-weight) solid var(--grid-line);
+      flex-direction: column;
+      padding: 1rem 2rem;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 0.6rem 0; }
+  }
+</style>

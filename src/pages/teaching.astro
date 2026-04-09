@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+---
+
+<Base title="Teaching — Messer Lab" description="Courses taught by the Messer Lab at Cornell University." current="Teaching" composition="community">
+  <PageHeader title="Teaching" subtitle="Courses at Cornell University" />
+
+  <main class="page-body">
+    <div class="container">
+
+      <div class="course-card">
+        <h3>Population Genetics</h3>
+        <p class="code">BIOCB/BIOMG 4810 / 6810</p>
+        <p>The course examines genetic variation transmission through time and space, covering genetic drift, mutation, coalescence theory, demography, population structure, selection, fitness, quantitative traits, selective sweeps, and molecular adaptation. It emphasizes theory, simulations, and data analysis with case studies including drug resistance evolution, ancestry mapping, experimental evolution, and human population genetics.</p>
+        <div class="meta">
+          <p><strong>Schedule:</strong> MWF 10:10&ndash;11:00 AM</p>
+          <p><strong>Instructor:</strong> Prof. Philipp Messer</p>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <h3>Current Topics in Population Genomics</h3>
+        <p class="code">BTRY 6890</p>
+        <p>A graduate seminar based on current scientific literature. Students participate in discussions and present at least one paper. Prerequisite: BIOMG 4810, BTRY 4810, or instructor permission.</p>
+        <div class="meta">
+          <p><strong>Schedule:</strong> Wednesdays 2:30&ndash;3:25 PM</p>
+          <p><strong>Website:</strong> <a href="https://sites.google.com/site/popgenjournalclub/">Population Genetics Journal Club</a></p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</Base>
+
+<style>
+  .page-body { padding: 3rem 0 4rem; }
+  .course-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-left: var(--grid-weight) solid var(--blue);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .course-card h3 { font-family: var(--font-serif); margin-bottom: 0.5rem; }
+  .course-card p { font-size: 0.925rem; color: var(--gray-600); margin-bottom: 0.5rem; }
+  .code { font-weight: 600; color: var(--black); }
+  .meta { margin-top: 0.75rem; }
+  .meta p { margin-bottom: 0.25rem; }
+</style>

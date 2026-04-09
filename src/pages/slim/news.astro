@@ -1,0 +1,102 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+
+interface NewsItem {
+  date: string;
+  text: string;
+}
+
+const news: NewsItem[] = [
+  { date: "November 26, 2025", text: "SLiM 5 published in Molecular Biology and Evolution. \"SLiM 5: Eco-evolutionary simulations across multiple chromosomes and full genomes.\"" },
+  { date: "October 15, 2025", text: "SimHumanity paper published. \"SimHumanity: Using SLiM 5.0 to run whole-genome simulations of human evolution.\"" },
+  { date: "September 13, 2025", text: "SLiM 5.1 released. Major point release with enhanced matrix/array support and expanded population genetics utility functions." },
+  { date: "April 18, 2025", text: "SLiM 5.0 released. Major release enabling multi-chromosome simulation support." },
+  { date: "September 17, 2024", text: "SLiM 4.3 released. Transitions from Qt5 to Qt6 widget framework." },
+  { date: "May 5, 2024", text: "SLiM 4.2.2 released (bug fix)." },
+  { date: "April 12, 2024", text: "SLiM 4.2.1 released (bug fix)." },
+  { date: "March 22, 2024", text: "SLiM 4.2 released. Introduces custom SLiMgui plotting and arbitrary Eidos expressions for event callbacks." },
+  { date: "December 6, 2023", text: "SLiM 4.1 released. Features new spatial modeling capabilities." },
+  { date: "March 21, 2023", text: "SLiM 4 paper published in The American Naturalist: \"SLiM 4: Multispecies eco-evolutionary modeling.\"" },
+  { date: "September 14, 2022", text: "SLiM 4.0.1 released (minor bug fixes)." },
+  { date: "August 12, 2022", text: "SLiM 4.0 released. Adds multispecies simulation and eco-evolutionary dynamics support." },
+  { date: "February 14, 2022", text: "SLiM 3.7.1 released (minor bug fixes)." },
+  { date: "December 15, 2021", text: "SLiM 3.7 released. Adds Windows platform support." },
+  { date: "March 3, 2021", text: "SLiM 3.6 released. Strongly recommended upgrade." },
+  { date: "December 8, 2020", text: "SLiM 3.5 released. Major release with numerous new features." },
+  { date: "May 12, 2020", text: "SLiM 3.4 released. Includes first QtSLiM release." },
+  { date: "January 30, 2020", text: "SLiM 3.3.2 released." },
+  { date: "September 28, 2019", text: "SLiM 3.3.1 released (bug fixes)." },
+  { date: "May 15, 2019", text: "SLiM 3.3 released. Features nucleotide-based models and mutation callbacks." },
+  { date: "January 29, 2019", text: "SLiM 3.2.1 released." },
+  { date: "January 18, 2019", text: "Three papers published: SLiM 3 beyond Wright-Fisher models, beginners guide, and tree-sequence recording applications." },
+  { date: "November 6, 2018", text: "SLiM 3.2 released. Improved nonWF performance." },
+  { date: "September 3, 2018", text: "SLiM 3.1 released. Improves spatial interactions performance." },
+  { date: "July 1, 2018", text: "SLiM 3.0 released. Major upgrade with nonWF modeling and tree-sequence recording support." },
+  { date: "December 16, 2017", text: "SLiM 2.6 released." },
+  { date: "October 27, 2017", text: "SLiM 2.5 released." },
+  { date: "September 12, 2017", text: "SLiM 2.4.2 released (critical bug fix)." },
+  { date: "July 26, 2017", text: "SLiM 2.4.1 released (critical bug fix)." },
+  { date: "July 14, 2017", text: "SLiM 2.4 released." },
+  { date: "April 18, 2017", text: "SLiM 2.3 released. Introduces continuous space support." },
+  { date: "February 22, 2017", text: "SLiM 2.2.1 released." },
+  { date: "December 8, 2016", text: "SLiM 2.2 released." },
+  { date: "November 8, 2016", text: "SLiM 2.1.1 released." },
+  { date: "October 4, 2016", text: "SLiM 2 publication in Molecular Biology and Evolution." },
+  { date: "September 19, 2016", text: "SLiM 2.1 released." },
+  { date: "May 26, 2016", text: "SLiM 2.0.4 released." },
+  { date: "May 12, 2016", text: "SLiM 2.0.3 released." },
+  { date: "May 6, 2016", text: "SLiM 2.0.2 released." },
+  { date: "April 27, 2016", text: "SLiM 2.0.1 released." },
+  { date: "April 1, 2016", text: "SLiM 2.0 released. Introduces Eidos scripting language and SLiMgui graphical modeling environment." },
+];
+---
+
+<Base title="SLiM News — Messer Lab" description="SLiM release history and announcements." current="SLiM" composition="slim">
+  <PageHeader title="SLiM News" subtitle="Release history and announcements" />
+
+  <main class="page-body">
+    <div class="container">
+
+      <p class="back-link"><a href="/slim">&larr; Back to SLiM</a></p>
+
+      <div class="news-list">
+        {news.map((n) => (
+          <div class="news-item">
+            <span class="news-date">{n.date}</span>
+            <p>{n.text}</p>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </main>
+</Base>
+
+<style>
+  .page-body { padding: 3rem 0 4rem; }
+  .back-link { margin-bottom: 2rem; }
+  .back-link a { font-size: 0.875rem; font-weight: 600; }
+
+  .news-list { display: flex; flex-direction: column; }
+  .news-item {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--gray-100);
+    align-items: baseline;
+  }
+  .news-date {
+    min-width: 12rem;
+    font-size: 0.825rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    flex-shrink: 0;
+  }
+  .news-item p { font-size: 0.925rem; color: var(--gray-800); }
+
+  @media (max-width: 600px) {
+    .news-item { flex-direction: column; gap: 0.15rem; }
+    .news-date { min-width: auto; }
+  }
+</style>

@@ -1,0 +1,225 @@
+/* ==========================================================================
+   Messer Lab — Computational Mondrian Theme
+   De Stijl grid composition rooted in the SLiM logo aesthetic
+   ========================================================================== */
+
+:root {
+  --red: #B31B1B;
+  --red-light: #D4443E;
+  --blue: #3350A0;
+  --blue-light: #5070C0;
+  --yellow: #F2C230;
+  --yellow-light: #F5D060;
+  --black: #1A1A1A;
+  --grid-line: #1A1A1A;
+  --white: #FFFFFF;
+  --off-white: #FAFAFA;
+  --gray-50: #F5F5F5;
+  --gray-100: #EEEEEE;
+  --gray-200: #E0E0E0;
+  --gray-400: #BDBDBD;
+  --gray-600: #757575;
+  --gray-800: #424242;
+
+  --font-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --font-sans: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --container: 1200px;
+  --grid-weight: 5px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--black);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--red); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--red-light); }
+img { max-width: 100%; height: auto; display: block; }
+ul { list-style: none; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.25;
+}
+h2 { font-size: 1.75rem; margin-bottom: 1.25rem; }
+h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* --- Sections --- */
+.section { padding: 4rem 0; }
+
+.section-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--red);
+  border-bottom: 2px solid var(--red);
+  padding-bottom: 2px;
+}
+.section-link:hover { color: var(--red-light); border-color: var(--red-light); }
+
+/* ==========================================================================
+   Composition Grid System
+   The viewport is a Mondrian composition. Black lines (gap) are the structure.
+   Colored cells are accent. White cells hold content.
+   ========================================================================== */
+
+.viewport-grid {
+  display: grid;
+  min-height: 100vh;
+  gap: var(--grid-weight);
+  background: var(--grid-line); /* Gap color = grid lines */
+}
+
+.grid-cell {
+  background: var(--white);
+  overflow: hidden;
+}
+
+/* --- Default composition (interior pages) --- */
+[data-composition="default"] {
+  grid-template-columns: 48px 1fr;
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-areas:
+    "accent1 nav"
+    "accent1 content"
+    "chromo  chromo"
+    "footer  footer";
+}
+
+/* --- Home composition --- */
+[data-composition="home"] {
+  grid-template-columns: clamp(48px, 8vw, 120px) 1fr clamp(24px, 3vw, 48px);
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-areas:
+    "accent1 nav     accent2"
+    "accent1 content accent2"
+    "chromo  chromo  chromo"
+    "footer  footer  footer";
+}
+
+/* --- SLiM pages composition --- */
+[data-composition="slim"] {
+  grid-template-columns: 48px 1fr;
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-areas:
+    "accent1 nav"
+    "accent1 content"
+    "chromo  chromo"
+    "footer  footer";
+}
+
+/* --- Community pages (teaching, jobs) --- */
+[data-composition="community"] {
+  grid-template-columns: 48px 1fr;
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-areas:
+    "accent1 nav"
+    "accent1 content"
+    "chromo  chromo"
+    "footer  footer";
+}
+
+/* --- Tools pages (resources) --- */
+[data-composition="tools"] {
+  grid-template-columns: 48px 1fr;
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-areas:
+    "accent1 nav"
+    "accent1 content"
+    "chromo  chromo"
+    "footer  footer";
+}
+
+/* Grid area assignments */
+.cell-accent-1 { grid-area: accent1; }
+.cell-accent-2 { grid-area: accent2; }
+.cell-nav      { grid-area: nav; }
+.cell-content  {
+  grid-area: content;
+  padding: 2.5rem clamp(2rem, 5vw, 4.5rem);
+  overflow-y: auto;
+}
+.cell-chromosome { grid-area: chromo; background: var(--black); height: 40px; }
+.cell-footer   { grid-area: footer; }
+
+/* Accent cell colors per composition (semantic color encoding) */
+[data-composition="home"] .cell-accent-1    { background: var(--red); }
+[data-composition="home"] .cell-accent-2    { background: var(--yellow); }
+[data-composition="default"] .cell-accent-1 { background: var(--red); }
+[data-composition="slim"] .cell-accent-1    { background: var(--blue); }
+[data-composition="community"] .cell-accent-1 { background: var(--yellow); }
+[data-composition="tools"] .cell-accent-1   { background: var(--blue); }
+
+/* Hide unused accent cells */
+.cell-accent-2 { display: none; }
+[data-composition="home"] .cell-accent-2 { display: block; }
+
+/* Accent color for PageHeader left-border per composition */
+[data-composition="default"] .cell-content { --accent-color: var(--red); }
+[data-composition="slim"] .cell-content { --accent-color: var(--blue); }
+[data-composition="community"] .cell-content { --accent-color: var(--yellow); }
+[data-composition="tools"] .cell-content { --accent-color: var(--blue); }
+[data-composition="home"] .cell-content { --accent-color: var(--red); }
+
+/* Transition the grid on page navigation */
+.viewport-grid {
+  transition: grid-template-columns 0.4s ease;
+}
+
+/* ==========================================================================
+   Responsive — Mobile Composition Collapse
+   On narrow viewports, the grid collapses to single-column.
+   The accent cell becomes a full-width colored strip at the top.
+   Grid lines (gaps) persist — even stacked, you see the black frame.
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .container { padding: 0 1.5rem; }
+
+  /* All compositions collapse to single column */
+  [data-composition="default"],
+  [data-composition="home"],
+  [data-composition="slim"],
+  [data-composition="community"],
+  [data-composition="tools"] {
+    grid-template-columns: 1fr;
+    grid-template-rows: 8px auto 1fr auto auto;
+    grid-template-areas:
+      "accent1"
+      "nav"
+      "content"
+      "chromo"
+      "footer";
+  }
+
+  /* Accent becomes a thin colored strip across the top */
+  .cell-accent-1 { height: 8px; }
+
+  /* Hide second accent on mobile */
+  .cell-accent-2 { display: none !important; }
+
+  .cell-content { padding: 1.5rem; }
+}
+
+@media (max-width: 600px) {
+  .container { padding: 0 1.25rem; }
+  .section { padding: 2.5rem 0; }
+  h2 { font-size: 1.4rem; }
+  .cell-content { padding: 1.25rem; }
+}
